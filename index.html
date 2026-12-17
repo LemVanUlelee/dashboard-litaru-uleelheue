@@ -78,11 +78,17 @@
     <div class="max-w-[1920px] mx-auto px-3 sm:px-4 py-1.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-1.5">
       <!-- Title & Agency Identity -->
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0">
-          <!-- Anchor / Ferry SVG Icon -->
-          <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-15a3 3 0 100 6 3 3 0 000-6zm-7 9h14M5 14c0 3.866 3.134 7 7 7s7-3.134 7-7" />
-          </svg>
+        <div class="w-10 h-10 rounded-full bg-white p-0.5 shadow-sm border border-sky-300/60 flex items-center justify-center shrink-0 overflow-hidden">
+          <!-- Taruh file logo "Profil UPTD-09 (1).png" satu folder dengan index.html dan ubah namanya jadi logo-uleelheue.png -->
+          <img
+            src="logo-uleelheue.png"
+            alt="Logo Pelabuhan Ulee Lheue"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center bg-sky-50 text-[#0F294A] font-display font-extrabold text-[10px] leading-tight text-center rounded-full">
+            UL<br/>PORT
+          </div>
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -123,29 +129,34 @@
             <option value="H+7" class="text-slate-900">01 Jan — Tahun Baru 2027</option>
             <option value="H+8" class="text-slate-900">02 Jan — H+1 Thn Baru</option>
             <option value="H+9" class="text-slate-900">03 Jan — H+2 Thn Baru</option>
+      <!-- Controls: Active Date, Sync GSheet, Guide (Pure Monitoring Mode) -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- Reference Day Selector (Full 18 Des 2026 - 6 Jan 2027) -->
+        <label class="flex items-center gap-1 bg-white/10 hover:bg-white/15 border border-white/15 rounded-md px-2 py-1 text-[11px] transition">
+          <span class="text-sky-200 font-medium">Acuan:</span>
+          <select id="activeDaySelect" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+            <option value="H-7" class="text-slate-900">18 Des — H-7 Natal</option>
+            <option value="H-6" class="text-slate-900">19 Des — H-6 Natal</option>
+            <option value="H-5" class="text-slate-900">20 Des — H-5 Natal</option>
+            <option value="H-4" class="text-slate-900">21 Des — H-4 Natal</option>
+            <option value="H-3" class="text-slate-900">22 Des — H-3 Natal</option>
+            <option value="H-2" class="text-slate-900">23 Des — H-2 Natal</option>
+            <option value="H-1" class="text-slate-900">24 Des — H-1 Natal</option>
+            <option value="H" class="text-slate-900">25 Des — Hari H Natal</option>
+            <option value="H+1" class="text-slate-900">26 Des — H+1 Natal</option>
+            <option value="H+2" class="text-slate-900">27 Des — H+2 Natal</option>
+            <option value="H+3" class="text-slate-900">28 Des — H+3 Natal</option>
+            <option value="H+4" class="text-slate-900">29 Des — H+4 Natal</option>
+            <option value="H+5" class="text-slate-900">30 Des — H+5 Natal</option>
+            <option value="H+6" class="text-slate-900">31 Des — H+6 / Malam Thn Baru</option>
+            <option value="H+7" class="text-slate-900">01 Jan — Tahun Baru 2027</option>
+            <option value="H+8" class="text-slate-900">02 Jan — H+1 Thn Baru</option>
+            <option value="H+9" class="text-slate-900">03 Jan — H+2 Thn Baru</option>
             <option value="H+10" class="text-slate-900">04 Jan — H+3 Thn Baru</option>
             <option value="H+11" class="text-slate-900">05 Jan — H+4 Thn Baru</option>
             <option value="H+12" class="text-slate-900">06 Jan — H+5 Thn Baru (Penutupan)</option>
           </select>
         </label>
-
-        <!-- Quick Demo Scenario Buttons -->
-        <div class="inline-flex rounded-md bg-slate-950/40 p-0.5 border border-white/15 text-[11px]">
-          <button type="button" id="btnPresetNormal" class="px-2 py-0.5 rounded font-semibold bg-sky-500 text-white shadow-xs transition cursor-pointer">
-            Normal (H-1)
-          </button>
-          <button type="button" id="btnPresetPeakRed" class="px-2 py-0.5 rounded font-semibold text-sky-100 hover:bg-white/10 transition cursor-pointer">
-            Simulasi Padat / Merah
-          </button>
-        </div>
-
-        <!-- Edit Live Data Modal Trigger -->
-        <button type="button" id="btnOpenEditor" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-xs transition cursor-pointer">
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          Edit Data
-        </button>
 
         <!-- Connect Google Sheets Modal Trigger -->
         <button type="button" id="btnSyncSheetModal" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xs transition cursor-pointer" title="Hubungkan ke Google Sheets Live">
@@ -153,11 +164,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span id="syncBtnLabel">Sync GSheet</span>
-        </button>
-
-        <!-- Copy JSON Snapshot -->
-        <button type="button" id="btnCopyJson" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition cursor-pointer" title="Salin snapshot data JSON">
-          JSON
         </button>
 
         <!-- GitHub Pages & Sheets Guide -->
@@ -378,12 +384,47 @@
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                   <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Kategori</th>
-                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[18%]">Status</th>
-                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[48%]">Uraian</th>
+                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[20%]">Jumlah</th>
+                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[46%]">Uraian</th>
                 </tr>
               </thead>
               <tbody id="keluhanTableBody" class="divide-y divide-slate-200"></tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- Middle: Monitoring Kecelakaan (Area | Kejadian | Keterangan) -->
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wide">
+              Monitoring Kecelakaan
+            </h2>
+            <span class="text-[10px] text-sky-200">Rekap Insiden</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Area</th>
+                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[20%]">Kejadian</th>
+                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[46%]">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="kecelakaanTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom: Monitoring Kondisi Cuaca (Real-Time) -->
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col flex-1 min-h-[120px]">
+          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wide">
+              Monitoring Kondisi Cuaca
+            </h2>
+            <span id="weatherSourceBadge" class="text-[10px] text-emerald-300 font-semibold">Real-Time • Ulee Lheue</span>
+          </div>
+          <div id="cuacaContainer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs flex-1">
+            <!-- Populated via JS (Open-Meteo Real-Time) -->
           </div>
         </div>
 
@@ -597,9 +638,24 @@
       // Optional: paste your Apps Script Web App URL here before uploading to GitHub Pages
       const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyiO6WqNZgT1RNytK-nIYn28X4uUy77xQAd4h6l-xFkVgtDc08CWrLg8mkTKUb5RZzpVQ/exec';
 
+      // Helper: Auto-select today's date inside 18 Des 2026 - 6 Jan 2027, fallback to 18 Des (H-7)
+      function getDefaultActiveDayByToday() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const start = new Date(2026, 11, 18); // 18 Des 2026
+        const end = new Date(2027, 0, 6);    // 06 Jan 2027
+        const codes = [
+          'H-7', 'H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'H-1', 'H', 'H+1', 'H+2',
+          'H+3', 'H+4', 'H+5', 'H+6', 'H+7', 'H+8', 'H+9', 'H+10', 'H+11', 'H+12'
+        ];
+        if (today < start || today > end) return 'H-7'; // Auto ke 18 Des
+        const diffDays = Math.round((today - start) / 86400000);
+        return codes[Math.min(Math.max(diffDays, 0), codes.length - 1)] || 'H-7';
+      }
+
       // Default realistic dataset aligned with Master_Dashboard_LITARU_2026_2027
       const DEFAULT_STATE = {
-        activeDay: 'H-1',
+        activeDay: getDefaultActiveDayByToday(),
         chartMetric: 'pnp',
         trips: [
           {
@@ -709,27 +765,79 @@
       };
 
       let state = loadState();
+      // Always default to today's date (or 18 Des if outside range) on fresh page load
+      state.activeDay = getDefaultActiveDayByToday();
       let trendChartInstance = null;
       let autoRefreshTimer = null;
 
-      function getGasUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const queryApi = params.get('api');
-        if (queryApi) {
-          localStorage.setItem(GAS_URL_KEY, queryApi);
-          return queryApi;
-        }
-        return localStorage.getItem(GAS_URL_KEY) || HARDCODED_GAS_URL || '';
+      // Real-time weather fetch for Pelabuhan Ulee Lheue (5.5579, 95.2846) via Open-Meteo (no API key needed)
+      function mapWmoCodeToIndo(code) {
+        const c = Number(code);
+        if (c === 0) return 'Cerah';
+        if (c === 1) return 'Cerah Berawan';
+        if (c === 2) return 'Berawan Sebagian';
+        if (c === 3) return 'Berawan';
+        if (c >= 45 && c <= 48) return 'Berkabut';
+        if (c >= 51 && c <= 57) return 'Gerimis';
+        if (c >= 61 && c <= 65) return 'Hujan Ringan';
+        if (c >= 66 && c <= 67) return 'Hujan Lebat';
+        if (c >= 80 && c <= 82) return 'Hujan Lokal';
+        if (c >= 95) return 'Hujan Petir';
+        return 'Cerah Berawan';
       }
 
-      function updateSyncBadge(statusText, isConnected) {
-        const label = document.getElementById('syncBtnLabel');
-        if (label) {
-          label.textContent = statusText;
+      async function fetchRealtimeWeather() {
+        const badge = document.getElementById('weatherSourceBadge');
+        try {
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=5.5579&longitude=95.2846&daily=weather_code,temperature_2m_max,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3';
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.daily && Array.isArray(data.daily.weather_code)) {
+            const labels = ['Hari Ini', 'Besok', 'Lusa'];
+            state.cuaca = labels.map((lbl, i) => {
+              const kondisi = mapWmoCodeToIndo(data.daily.weather_code[i]);
+              const temp = Math.round(data.daily.temperature_2m_max[i] || 0);
+              const windKmh = Math.round(data.daily.wind_speed_10m_max[i] || 0);
+              const windKt = Math.round(windKmh * 0.539957);
+              return {
+                waktu: lbl,
+                kondisi,
+                detail: `Suhu ${temp}°C • Angin ±${windKt} kt`
+              };
+            });
+            renderRightMonitoring();
+            if (badge) badge.textContent = 'Live • Open-Meteo';
+          }
+        } catch (err) {
+          console.warn('Weather API fallback:', err);
+          if (badge) badge.textContent = 'Fallback • Offline';
         }
+      }
+
+      function getGasUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const fromQuery = params.get('api');
+          if (fromQuery) return fromQuery.trim();
+        } catch (e) {
+          // Ignore URL parsing issues
+        }
+        try {
+          const saved = localStorage.getItem(GAS_URL_KEY);
+          if (saved) return saved.trim();
+        } catch (e) {
+          // Ignore storage issues
+        }
+        return HARDCODED_GAS_URL || '';
+      }
+
+      function updateSyncBadge(label, isOk) {
+        const lbl = document.getElementById('syncBtnLabel');
         const btn = document.getElementById('btnSyncSheetModal');
+        if (lbl) lbl.textContent = label;
         if (btn) {
-          btn.className = isConnected
+          btn.className = isOk
             ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-xs transition cursor-pointer'
             : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xs transition cursor-pointer';
         }
@@ -749,7 +857,6 @@
           const payload = await response.json();
 
           if (payload && payload.ok) {
-            if (payload.activeDay) state.activeDay = payload.activeDay;
             if (Array.isArray(payload.trips) && payload.trips.length) state.trips = payload.trips;
             if (Array.isArray(payload.yoy) && payload.yoy.length) state.yoy = payload.yoy;
             if (payload.trend && payload.trend.pnp) state.trend = payload.trend;
@@ -757,7 +864,6 @@
             if (Array.isArray(payload.bufferZone) && payload.bufferZone.length) state.bufferZone = payload.bufferZone;
             if (Array.isArray(payload.keluhan) && payload.keluhan.length) state.keluhan = payload.keluhan;
             if (Array.isArray(payload.kecelakaan) && payload.kecelakaan.length) state.kecelakaan = payload.kecelakaan;
-            if (Array.isArray(payload.cuaca) && payload.cuaca.length) state.cuaca = payload.cuaca;
 
             saveState();
             renderAll();
@@ -1042,7 +1148,7 @@
           text.className = 'font-bold text-white';
           text.innerHTML = 'STATUS RUAS JALAN MERAH: Arus lalu lintas keluar pelabuhan dialihkan ke <strong class="underline decoration-amber-300 text-amber-200">Ruas Jalan Keudah</strong>.';
         } else {
-          box.className = 'rounded-lg border-2 border-amber-300 bg-amber-50/90 px-3 py-2 text-[11px] transition-all duration-200';
+          box.className = 'rounded-lg border-2 border-amber-300 bg-amber-50/90 px-3 py-2 text-[11px] shrink-0 transition-all duration-200';
           badge.className = 'inline-block font-bold uppercase tracking-wide text-[9px] px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 mr-1';
           badge.textContent = 'Catatan';
           icon.setAttribute('class', 'w-4 h-4 text-amber-700 shrink-0 mt-0.5');
@@ -1051,16 +1157,26 @@
         }
       }
 
-      // 5. Render Right Column: Keluhan, Kecelakaan, Cuaca BMKG
+      // 5. Render Right Column: Keluhan, Kecelakaan, Cuaca Real-Time
       function renderRightMonitoring() {
-        const isNihil = (val) => {
-          const s = String(val ?? '').trim().toLowerCase();
-          return s === '' || s === '0' || s === 'nihil';
+        const formatCounterBadge = (rawVal, unitLabel) => {
+          const s = String(rawVal ?? '').trim();
+          const lower = s.toLowerCase();
+          if (s === '' || lower === 'nihil') {
+            return { text: 'Nihil', isNihil: true };
+          }
+          const numMatch = s.match(/\d+/);
+          if (numMatch) {
+            const n = parseInt(numMatch[0], 10);
+            if (n <= 0) return { text: 'Nihil', isNihil: true };
+            return { text: `${n} ${unitLabel}`, isNihil: false };
+          }
+          return { text: s, isNihil: false };
         };
 
         document.getElementById('keluhanTableBody').innerHTML = state.keluhan.map((item) => {
-          const nihil = isNihil(item.status);
-          const pillCls = nihil
+          const badge = formatCounterBadge(item.status, 'Aduan');
+          const pillCls = badge.isNihil
             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
             : 'bg-rose-50 text-rose-700 border-rose-200 font-bold';
           return `
@@ -1068,7 +1184,7 @@
               <td class="py-1.5 px-2.5 font-semibold text-slate-800">${escapeHtml(item.kategori)}</td>
               <td class="py-1.5 px-2 text-center border-l border-slate-200">
                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${pillCls}">
-                  ${escapeHtml(item.status)}
+                  ${escapeHtml(badge.text)}
                 </span>
               </td>
               <td class="py-1.5 px-2.5 text-slate-600 border-l border-slate-200">${escapeHtml(item.uraian)}</td>
@@ -1077,8 +1193,8 @@
         }).join('');
 
         document.getElementById('kecelakaanTableBody').innerHTML = state.kecelakaan.map((item) => {
-          const nihil = isNihil(item.kejadian);
-          const pillCls = nihil
+          const badge = formatCounterBadge(item.kejadian, 'Kejadian');
+          const pillCls = badge.isNihil
             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
             : 'bg-rose-600 text-white border-rose-700 font-bold';
           return `
@@ -1086,7 +1202,7 @@
               <td class="py-1.5 px-2.5 font-semibold text-slate-800">${escapeHtml(item.area)}</td>
               <td class="py-1.5 px-2 text-center border-l border-slate-200">
                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${pillCls}">
-                  ${escapeHtml(item.kejadian)}
+                  ${escapeHtml(badge.text)}
                 </span>
               </td>
               <td class="py-1.5 px-2.5 text-slate-600 border-l border-slate-200">${escapeHtml(item.keterangan)}</td>
@@ -1374,44 +1490,6 @@
         });
       });
 
-      document.getElementById('btnPresetNormal').addEventListener('click', () => {
-        state.parkirInap.forEach((p) => { p.status = p.id === 'hanggar' ? 'H' : 'K'; });
-        state.bufferZone.forEach((b) => { b.status = 'H'; });
-        document.getElementById('btnPresetNormal').className = 'px-2 py-0.5 rounded font-semibold bg-sky-500 text-white shadow-xs transition cursor-pointer';
-        document.getElementById('btnPresetPeakRed').className = 'px-2 py-0.5 rounded font-semibold text-sky-100 hover:bg-white/10 transition cursor-pointer';
-        saveState();
-        renderStatusGroups();
-        renderSopCallout();
-        showToast('Mode Normal (H-1) aktif.');
-      });
-
-      document.getElementById('btnPresetPeakRed').addEventListener('click', () => {
-        state.parkirInap.forEach((p) => { p.status = 'M'; });
-        state.bufferZone.forEach((b) => { b.status = 'M'; });
-        document.getElementById('btnPresetPeakRed').className = 'px-2 py-0.5 rounded font-semibold bg-rose-600 text-white shadow-xs transition cursor-pointer';
-        document.getElementById('btnPresetNormal').className = 'px-2 py-0.5 rounded font-semibold text-sky-100 hover:bg-white/10 transition cursor-pointer';
-        saveState();
-        renderStatusGroups();
-        renderSopCallout();
-        showToast('Simulasi Puncak Arus: Rekayasa lalin ke Ruas Jalan Keudah aktif.');
-      });
-
-      document.getElementById('btnOpenEditor').addEventListener('click', openEditorModal);
-      document.getElementById('btnCloseEditor').addEventListener('click', () => {
-        document.getElementById('editorModal').classList.add('hidden');
-      });
-      document.getElementById('btnCancelEditor').addEventListener('click', () => {
-        document.getElementById('editorModal').classList.add('hidden');
-      });
-      document.getElementById('btnSaveEditor').addEventListener('click', saveEditorModal);
-      document.getElementById('btnResetDefault').addEventListener('click', () => {
-        state = cloneDefault();
-        saveState();
-        renderAll();
-        document.getElementById('editorModal').classList.add('hidden');
-        showToast('Data dikembalikan ke pengaturan awal.');
-      });
-
       document.getElementById('btnGuideModal').addEventListener('click', () => {
         document.getElementById('guideModal').classList.remove('hidden');
       });
@@ -1455,18 +1533,10 @@
       });
       document.getElementById('chkAutoRefresh').addEventListener('change', setupAutoRefresh);
 
-      document.getElementById('btnCopyJson').addEventListener('click', () => {
-        const textarea = document.createElement('textarea');
-        textarea.value = JSON.stringify(state, null, 2);
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast('Snapshot JSON disalin ke clipboard.');
-      });
-
-      // Initial render & auto-sync if Google Sheets Web App URL is configured
+      // Initial render, live weather & auto-sync if Google Sheets Web App URL is configured
       renderAll();
+      fetchRealtimeWeather();
+      setInterval(fetchRealtimeWeather, 30 * 60 * 1000); // Refresh weather every 30 min
       if (getGasUrl()) {
         fetchFromGoogleSheets(true);
         setupAutoRefresh();
