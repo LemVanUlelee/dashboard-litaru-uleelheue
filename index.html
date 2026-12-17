@@ -140,12 +140,12 @@
           <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
+        <!-- Connect Google Sheets Direct Sync Button -->
+        <button type="button" id="btnSyncSheet" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xs transition cursor-pointer" title="Tarik data terbaru dari Google Sheets">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
           <span id="syncBtnLabel">Sync GSheet</span>
-        </button>
-
-        <!-- GitHub Pages & Sheets Guide -->
-        <button type="button" id="btnGuideModal" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-sky-200 transition cursor-pointer" title="Panduan Publish GitHub Pages & Google Sheets">
-          ?
         </button>
       </div>
     </div>
@@ -486,89 +486,6 @@
   </div>
 
   <!-- =======================================================================
-       MODAL 2: PANDUAN GITHUB PAGES & INTEGRASI GOOGLE SHEETS
-       ======================================================================= -->
-  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
-      <div class="bg-[#0F294A] text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 class="font-display text-sm sm:text-base font-bold">Publish ke GitHub Pages &amp; Hubungkan Google Sheets</h3>
-        <button type="button" id="btnCloseGuide" class="text-sky-200 hover:text-white p-1 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="p-5 space-y-3 text-xs text-slate-700 leading-relaxed max-h-[75vh] overflow-y-auto">
-        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
-          <p class="font-bold text-sky-950 mb-1">Langkah 1 — Upload ke GitHub Pages (Gratis &amp; Instan)</p>
-          <ol class="list-decimal list-inside space-y-1 text-sky-900">
-            <li>Buat repository baru di GitHub (misal: <code class="bg-white px-1 rounded">dashboard-litaru-ulee-lheue</code>).</li>
-            <li>Simpan file ini sebagai <code class="bg-white px-1 rounded">index.html</code> lalu upload ke branch <code class="bg-white px-1 rounded">main</code>.</li>
-            <li>Buka <strong>Settings &rarr; Pages</strong>, pilih <strong>Deploy from a branch</strong> (<code class="bg-white px-1 rounded">main</code> / <code class="bg-white px-1 rounded">/ (root)</code>), tunggu ±1 menit, link publik langsung aktif.</li>
-          </ol>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <p class="font-bold text-slate-900 mb-1">Langkah 2 — Sinkronisasi Data Real-Time dari Google Sheets</p>
-          <p>
-            Klik tombol <strong>Sync GSheet</strong> di pojok kanan atas, masukkan URL Web App dari Google Apps Script yang terpasang di <code class="bg-white px-1 border rounded">Master_Dashboard_LITARU_2026_2027</code>. Dashboard akan menarik seluruh tabel secara otomatis setiap 60 detik!
-          </p>
-        </div>
-      </div>
-      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 text-right">
-        <button type="button" id="btnOkGuide" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#0F294A] text-white cursor-pointer">
-          Mengerti
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL 3: KONEKSI LIVE GOOGLE SHEETS (APPS SCRIPT WEB APP)
-       ======================================================================= -->
-  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden">
-      <div class="bg-[#0F294A] text-white px-5 py-3.5 flex items-center justify-between">
-        <div>
-          <h3 class="font-display text-sm sm:text-base font-bold">Koneksi Live Google Sheets</h3>
-          <p class="text-[11px] text-sky-200">Tarik data otomatis dari Master_Dashboard_LITARU_2026_2027</p>
-        </div>
-        <button type="button" id="btnCloseSync" class="text-sky-200 hover:text-white p-1 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="p-5 space-y-3 text-xs text-slate-700">
-        <div>
-          <label class="block font-bold text-slate-800 mb-1">URL Web App Google Apps Script (<code class="text-[11px] text-sky-700">.../exec</code>)</label>
-          <input type="url" id="inputGasUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-sky-600 font-mono text-[11px]" />
-          <p class="text-[11px] text-slate-500 mt-1">
-            Tips: URL ini juga bisa disematkan langsung di link GitHub Pages dengan menambahkan <code class="bg-slate-100 px-1 rounded">?api=URL_WEB_APP</code> agar layar TV posko otomatis tersambung saat dibuka.
-          </p>
-        </div>
-        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-          <span class="font-semibold text-slate-700">Auto-Refresh Tiap 60 Detik</span>
-          <input type="checkbox" id="chkAutoRefresh" checked class="w-4 h-4 accent-[#0F294A] cursor-pointer" />
-        </div>
-        <div id="syncStatusBox" class="hidden p-2.5 rounded-lg text-[11px] font-medium"></div>
-      </div>
-      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" id="btnDisconnectGas" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 cursor-pointer">
-          Putuskan Koneksi
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnSyncNow" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-100 text-sky-900 hover:bg-sky-200 cursor-pointer">
-            Tarik Data Sekarang
-          </button>
-          <button type="button" id="btnSaveGasUrl" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#0F294A] hover:bg-[#163A66] text-white shadow cursor-pointer">
-            Simpan &amp; Hubungkan
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
        APPLICATION LOGIC & PRE-POPULATED LITARU 2026/2027 DATASET
        ======================================================================= -->
   <script>
@@ -731,8 +648,8 @@
       async function fetchRealtimeWeather() {
         const badge = document.getElementById('weatherSourceBadge');
         try {
-          const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=5.5579&longitude=95.2846&daily=weather_code,temperature_2m_max,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3';
-          const marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=5.5579&longitude=95.2846&daily=wave_height_max&timezone=Asia%2FJakarta&forecast_days=3';
+          const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=5.55769&longitude=95.28514&daily=weather_code,temperature_2m_max,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3';
+          const marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=5.55769&longitude=95.28514&daily=wave_height_max&timezone=Asia%2FJakarta&forecast_days=3';
 
           const [wRes, mRes] = await Promise.all([
             fetch(weatherUrl, { cache: 'no-store' }),
@@ -788,7 +705,7 @@
 
       function updateSyncBadge(label, isOk) {
         const lbl = document.getElementById('syncBtnLabel');
-        const btn = document.getElementById('btnSyncSheetModal');
+        const btn = document.getElementById('btnSyncSheet');
         if (lbl) lbl.textContent = label;
         if (btn) {
           btn.className = isOk
@@ -801,6 +718,7 @@
         const gasUrl = getGasUrl();
         if (!gasUrl) {
           updateSyncBadge('Sync GSheet', false);
+          if (!silent) showToast('URL Google Sheets belum terpasang di HARDCODED_GAS_URL atau ?api=...');
           return;
         }
 
@@ -1444,48 +1362,9 @@
         });
       });
 
-      document.getElementById('btnGuideModal').addEventListener('click', () => {
-        document.getElementById('guideModal').classList.remove('hidden');
-      });
-      document.getElementById('btnCloseGuide').addEventListener('click', () => {
-        document.getElementById('guideModal').classList.add('hidden');
-      });
-      document.getElementById('btnOkGuide').addEventListener('click', () => {
-        document.getElementById('guideModal').classList.add('hidden');
-      });
-
-      document.getElementById('btnSyncSheetModal').addEventListener('click', () => {
-        document.getElementById('inputGasUrl').value = getGasUrl();
-        document.getElementById('syncModal').classList.remove('hidden');
-      });
-      document.getElementById('btnCloseSync').addEventListener('click', () => {
-        document.getElementById('syncModal').classList.add('hidden');
-      });
-      document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
-        const val = document.getElementById('inputGasUrl').value.trim();
-        if (!val) {
-          showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.');
-          return;
-        }
-        localStorage.setItem(GAS_URL_KEY, val);
-        document.getElementById('syncModal').classList.add('hidden');
-        fetchFromGoogleSheets(false);
-        setupAutoRefresh();
-      });
-      document.getElementById('btnSyncNow').addEventListener('click', () => {
-        const val = document.getElementById('inputGasUrl').value.trim();
-        if (val) localStorage.setItem(GAS_URL_KEY, val);
+      document.getElementById('btnSyncSheet').addEventListener('click', () => {
         fetchFromGoogleSheets(false);
       });
-      document.getElementById('btnDisconnectGas').addEventListener('click', () => {
-        localStorage.removeItem(GAS_URL_KEY);
-        document.getElementById('inputGasUrl').value = '';
-        clearInterval(autoRefreshTimer);
-        updateSyncBadge('Sync GSheet', false);
-        document.getElementById('syncModal').classList.add('hidden');
-        showToast('Koneksi Google Sheets diputus (mode lokal aktif).');
-      });
-      document.getElementById('chkAutoRefresh').addEventListener('change', setupAutoRefresh);
 
       // Initial render, live weather & auto-sync if Google Sheets Web App URL is configured
       renderAll();
