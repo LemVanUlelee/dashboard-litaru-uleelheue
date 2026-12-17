@@ -106,29 +106,6 @@
         </div>
       </div>
 
-      <!-- Controls: Active Date, Scenario Presets, Edit Modal, Guide -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <!-- Reference Day Selector (Full 18 Des 2026 - 6 Jan 2027) -->
-        <label class="flex items-center gap-1 bg-white/10 hover:bg-white/15 border border-white/15 rounded-md px-2 py-1 text-[11px] transition">
-          <span class="text-sky-200 font-medium">Acuan:</span>
-          <select id="activeDaySelect" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
-            <option value="H-7" class="text-slate-900">18 Des — H-7 Natal</option>
-            <option value="H-6" class="text-slate-900">19 Des — H-6 Natal</option>
-            <option value="H-5" class="text-slate-900">20 Des — H-5 Natal</option>
-            <option value="H-4" class="text-slate-900">21 Des — H-4 Natal</option>
-            <option value="H-3" class="text-slate-900">22 Des — H-3 Natal</option>
-            <option value="H-2" class="text-slate-900">23 Des — H-2 Natal</option>
-            <option value="H-1" class="text-slate-900" selected>24 Des — H-1 Natal</option>
-            <option value="H" class="text-slate-900">25 Des — Hari H Natal</option>
-            <option value="H+1" class="text-slate-900">26 Des — H+1 Natal</option>
-            <option value="H+2" class="text-slate-900">27 Des — H+2 Natal</option>
-            <option value="H+3" class="text-slate-900">28 Des — H+3 Natal</option>
-            <option value="H+4" class="text-slate-900">29 Des — H+4 Natal</option>
-            <option value="H+5" class="text-slate-900">30 Des — H+5 Natal</option>
-            <option value="H+6" class="text-slate-900">31 Des — H+6 / Malam Thn Baru</option>
-            <option value="H+7" class="text-slate-900">01 Jan — Tahun Baru 2027</option>
-            <option value="H+8" class="text-slate-900">02 Jan — H+1 Thn Baru</option>
-            <option value="H+9" class="text-slate-900">03 Jan — H+2 Thn Baru</option>
       <!-- Controls: Active Date, Sync GSheet, Guide (Pure Monitoring Mode) -->
       <div class="flex flex-wrap items-center gap-1.5">
         <!-- Reference Day Selector (Full 18 Des 2026 - 6 Jan 2027) -->
@@ -425,41 +402,6 @@
           </div>
           <div id="cuacaContainer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs flex-1">
             <!-- Populated via JS (Open-Meteo Real-Time) -->
-          </div>
-        </div>
-
-        <!-- Middle: Monitoring Kecelakaan (Area | Nihil/Jumlah | Keterangan) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
-            <h2 class="font-display text-xs font-bold uppercase tracking-wide">
-              Monitoring Kecelakaan
-            </h2>
-            <span class="text-[10px] text-sky-200">Rekap Insiden</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-[11px] border-collapse">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Area</th>
-                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[18%]">Kejadian</th>
-                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[48%]">Keterangan</th>
-                </tr>
-              </thead>
-              <tbody id="kecelakaanTableBody" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Bottom: Monitoring Kondisi Cuaca (BMKG) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col flex-1 min-h-[120px]">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
-            <h2 class="font-display text-xs font-bold uppercase tracking-wide">
-              Monitoring Kondisi Cuaca (BMKG)
-            </h2>
-            <span class="text-[10px] text-sky-200">Prakiraan 3 Hari</span>
-          </div>
-          <div id="cuacaContainer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs flex-1">
-            <!-- Populated via JS -->
           </div>
         </div>
 
@@ -789,10 +731,18 @@
       async function fetchRealtimeWeather() {
         const badge = document.getElementById('weatherSourceBadge');
         try {
-          const url = 'https://api.open-meteo.com/v1/forecast?latitude=5.5579&longitude=95.2846&daily=weather_code,temperature_2m_max,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3';
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
+          const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=5.5579&longitude=95.2846&daily=weather_code,temperature_2m_max,wind_speed_10m_max&timezone=Asia%2FJakarta&forecast_days=3';
+          const marineUrl = 'https://marine-api.open-meteo.com/v1/marine?latitude=5.5579&longitude=95.2846&daily=wave_height_max&timezone=Asia%2FJakarta&forecast_days=3';
+
+          const [wRes, mRes] = await Promise.all([
+            fetch(weatherUrl, { cache: 'no-store' }),
+            fetch(marineUrl, { cache: 'no-store' }).catch(() => null)
+          ]);
+
+          if (!wRes.ok) throw new Error('HTTP ' + wRes.status);
+          const data = await wRes.json();
+          const mData = mRes && mRes.ok ? await mRes.json().catch(() => null) : null;
+
           if (data && data.daily && Array.isArray(data.daily.weather_code)) {
             const labels = ['Hari Ini', 'Besok', 'Lusa'];
             state.cuaca = labels.map((lbl, i) => {
@@ -800,14 +750,18 @@
               const temp = Math.round(data.daily.temperature_2m_max[i] || 0);
               const windKmh = Math.round(data.daily.wind_speed_10m_max[i] || 0);
               const windKt = Math.round(windKmh * 0.539957);
+              const wave = mData && mData.daily && Array.isArray(mData.daily.wave_height_max)
+                ? mData.daily.wave_height_max[i]
+                : null;
+              const waveText = wave !== null && !isNaN(wave) ? `Gel. ±${Number(wave).toFixed(1)} m` : 'Gel. —';
               return {
                 waktu: lbl,
                 kondisi,
-                detail: `Suhu ${temp}°C • Angin ±${windKt} kt`
+                detail: `${waveText} • Angin ±${windKt} kt • ${temp}°C`
               };
             });
             renderRightMonitoring();
-            if (badge) badge.textContent = 'Live • Open-Meteo';
+            if (badge) badge.textContent = 'Live • Open-Meteo & Marine';
           }
         } catch (err) {
           console.warn('Weather API fallback:', err);
