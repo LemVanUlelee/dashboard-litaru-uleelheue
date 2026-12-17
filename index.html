@@ -209,11 +209,11 @@
           </div>
         </div>
 
-        <!-- Block 2: Jml Pnp (2024, 2025, 2026) -->
+        <!-- Block 2: Jml Pnp (2026, 2025, 2024) -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
           <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
-              Jml Pnp
+              Jml Pnp (Datang &amp; Tiba)
             </h2>
             <span class="text-[10px] text-sky-200 font-medium">Penumpang (Orang)</span>
           </div>
@@ -231,11 +231,11 @@
           </div>
         </div>
 
-        <!-- Block 3: Jml R2 (2024, 2025, 2026) -->
+        <!-- Block 3: Jml R2 (2026, 2025, 2024) -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
           <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
-              Jml R2
+              Jml R2 (Datang &amp; Tiba)
             </h2>
             <span class="text-[10px] text-sky-200 font-medium">Kendaraan Roda 2 (Gol. I–III)</span>
           </div>
@@ -253,11 +253,11 @@
           </div>
         </div>
 
-        <!-- Block 4: Jml R4+ (2024, 2025, 2026) -->
+        <!-- Block 4: Jml R4+ (2026, 2025, 2024) -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
           <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
-              Jml R4+
+              Jml R4+ (Datang &amp; Tiba)
             </h2>
             <span class="text-[10px] text-sky-200 font-medium">Roda 4 &amp; Barang (Gol. IV–IX)</span>
           </div>
@@ -814,10 +814,10 @@
         const text = document.getElementById('toastMessage');
         text.textContent = msg;
         banner.classList.remove('hidden');
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => {
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
           banner.classList.add('hidden');
-        }, 3000);
+        }, 2800);
       }
 
       function escapeHtml(str) {
@@ -828,36 +828,79 @@
           .replace(/"/g, '&quot;');
       }
 
-      // 1. Render Trip & Pnp Table
+      // 1. Render Jml Trip dan Pnp Table
       function renderTrips() {
         const tbody = document.getElementById('tripPnpTableBody');
         const badge = document.getElementById('badgeTripDay');
-        const dateLabel = DAY_DATE_MAP[state.activeDay] || '24 Des';
-        badge.textContent = `${state.activeDay} (${dateLabel})`;
+        const activeCode = state.activeDay || 'H-1';
+        const activeDate = DAY_DATE_MAP[activeCode] || '24 Des';
+        if (badge) {
+          badge.textContent = `${activeCode} (${activeDate})`;
+        }
 
         tbody.innerHTML = state.trips.map((row) => {
-          const isPapuyu = row.id === 'pulo_aceh';
-          const rowBg = isPapuyu ? 'bg-sky-50/70' : 'bg-white hover:bg-slate-50';
+          const isPuloAceh = row.id === 'pulo_aceh';
+          const rowBg = isPuloAceh ? 'bg-sky-50/70' : 'bg-white hover:bg-slate-50';
+          const cepatCell = row.cepatTrip > 0
+            ? `<span class="font-bold text-slate-900">${formatNumber(row.cepatTrip)} Trip</span> <span class="text-slate-400">|</span> <span class="font-semibold text-sky-700">${formatNumber(row.cepatPnp)} Pnp</span>`
+            : `<span class="text-slate-400 font-medium">—</span>`;
+          const asdpCell = row.asdpTrip > 0
+            ? `<span class="font-bold text-slate-900">${formatNumber(row.asdpTrip)} Trip</span> <span class="text-slate-400">|</span> <span class="font-semibold text-indigo-700">${formatNumber(row.asdpPnp)} Pnp</span>`
+            : `<span class="text-slate-400 font-medium">0 Trip</span> <span class="text-slate-400">|</span> <span class="text-slate-500">0 Pnp</span>`;
+
           return `
             <tr class="${rowBg}">
-              <td class="py-1.5 px-2.5 align-middle">
+              <td class="py-1.5 px-2.5">
                 <div class="font-bold text-slate-900 leading-tight">${escapeHtml(row.label)}</div>
-                <div class="text-[10px] font-medium ${isPapuyu ? 'text-sky-700' : 'text-slate-500'} leading-tight">${escapeHtml(row.sublabel)}</div>
+                <div class="text-[10px] ${isPuloAceh ? 'text-sky-700 font-semibold' : 'text-slate-500'} leading-tight">${escapeHtml(row.sublabel)}</div>
               </td>
-              <td class="py-1.5 px-2 text-center border-l border-slate-200 align-middle">
-                ${row.cepatTrip > 0 || row.cepatPnp > 0
-                  ? `<span class="font-bold text-slate-900">${row.cepatTrip} Trip</span> <span class="text-slate-400">|</span> <span class="font-semibold text-sky-700">${formatNumber(row.cepatPnp)} Pnp</span>`
-                  : `<span class="text-slate-400 font-medium">—</span>`}
-              </td>
-              <td class="py-1.5 px-2 text-center border-l border-slate-200 align-middle">
-                <span class="font-bold text-slate-900">${row.asdpTrip} Trip</span> <span class="text-slate-400">|</span> <span class="font-semibold text-emerald-700">${formatNumber(row.asdpPnp)} Pnp</span>
-              </td>
+              <td class="py-1.5 px-2 text-center border-l border-slate-200">${cepatCell}</td>
+              <td class="py-1.5 px-2 text-center border-l border-slate-200">${asdpCell}</td>
             </tr>
           `;
         }).join('');
       }
 
-      // 2. Render YoY Tables (Jml Pnp, Jml R2, Jml R4+)
+      // 2. Recalculate YoY from 20-day trend arrays based on selected activeDay
+      function getComputedYoy() {
+        const codes = state.trend.codes || [];
+        const activeIdx = codes.indexOf(state.activeDay);
+        if (activeIdx < 0) return state.yoy;
+
+        const sumUpTo = (arr) => {
+          if (!Array.isArray(arr)) return 0;
+          return arr.slice(0, activeIdx + 1).reduce((acc, v) => acc + (Number(v) || 0), 0);
+        };
+        const valAt = (arr) => (Array.isArray(arr) ? Number(arr[activeIdx]) || 0 : 0);
+
+        return ['2026', '2025', '2024'].map((yr) => {
+          const key = 'y' + yr;
+          return {
+            year: yr,
+            pnpDaily: valAt(state.trend.pnp && state.trend.pnp[key]),
+            pnpPeriod: sumUpTo(state.trend.pnp && state.trend.pnp[key]),
+            r2Daily: valAt(state.trend.r2 && state.trend.r2[key]),
+            r2Period: sumUpTo(state.trend.r2 && state.trend.r2[key]),
+            r4Daily: valAt(state.trend.r4 && state.trend.r4[key]),
+            r4Period: sumUpTo(state.trend.r4 && state.trend.r4[key])
+          };
+        });
+      }
+
+      // Rank-based text color: Highest = Green, Middle = Blue, Lowest = Red
+      function getRankColorClasses(rows, key) {
+        const ranked = rows
+          .map((row, idx) => ({ idx, val: Number(row[key]) || 0 }))
+          .sort((a, b) => b.val - a.val);
+
+        const colorByIdx = {};
+        if (ranked[0]) colorByIdx[ranked[0].idx] = 'text-emerald-600 font-extrabold';
+        if (ranked[1]) colorByIdx[ranked[1].idx] = 'text-blue-600 font-bold';
+        if (ranked[2]) colorByIdx[ranked[2].idx] = 'text-rose-600 font-bold';
+        return colorByIdx;
+      }
+
+      // Render YoY Tables (Order: 2026, 2025, 2024) with dynamic rank colors
       function renderYoyTables() {
         const activeCode = state.activeDay || 'H-1';
         const activeDate = DAY_DATE_MAP[activeCode] || '24 Des';
@@ -869,6 +912,8 @@
           th.textContent = `Periode (18 Des s/d ${activeDate})`;
         });
 
+        const yoyRows = getComputedYoy();
+
         const configs = [
           { elId: 'yoyPnpBody', dailyKey: 'pnpDaily', periodKey: 'pnpPeriod' },
           { elId: 'yoyR2Body', dailyKey: 'r2Daily', periodKey: 'r2Period' },
@@ -877,7 +922,10 @@
 
         configs.forEach(({ elId, dailyKey, periodKey }) => {
           const tbody = document.getElementById(elId);
-          tbody.innerHTML = state.yoy.map((item) => {
+          const dailyColors = getRankColorClasses(yoyRows, dailyKey);
+          const periodColors = getRankColorClasses(yoyRows, periodKey);
+
+          tbody.innerHTML = yoyRows.map((item, idx) => {
             const isCurrent = String(item.year) === '2026';
             return `
               <tr class="${isCurrent ? 'bg-amber-50/75 font-bold text-slate-950' : 'bg-white text-slate-700'}">
@@ -885,8 +933,8 @@
                   <span>${escapeHtml(item.year)}</span>
                   ${isCurrent ? '<span class="text-[9px] uppercase px-1 py-0.2 rounded bg-amber-200 text-amber-900 font-extrabold">Aktif</span>' : ''}
                 </td>
-                <td class="py-1 px-2.5 text-right border-l border-slate-200">${formatNumber(item[dailyKey])}</td>
-                <td class="py-1 px-2.5 text-right border-l border-slate-200">${formatNumber(item[periodKey])}</td>
+                <td class="py-1 px-2.5 text-right border-l border-slate-200 ${dailyColors[idx] || ''}">${formatNumber(item[dailyKey])}</td>
+                <td class="py-1 px-2.5 text-right border-l border-slate-200 ${periodColors[idx] || ''}">${formatNumber(item[periodKey])}</td>
               </tr>
             `;
           }).join('');
@@ -1099,33 +1147,35 @@
 
         const datasets = [
           {
-            label: '2024',
-            data: series.y2024,
-            borderColor: '#94A3B8',
-            backgroundColor: 'rgba(148, 163, 184, 0.12)',
-            borderWidth: 2,
-            borderDash: [4, 4],
-            pointRadius: 2.5,
+            label: '2026 (LITARU)',
+            data: data2026,
+            borderColor: '#16A34A',
+            backgroundColor: 'rgba(22, 163, 74, 0.14)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: '#16A34A',
+            fill: true,
             tension: 0.32
           },
           {
             label: '2025',
             data: series.y2025,
-            borderColor: '#0284C7',
-            backgroundColor: 'rgba(2, 132, 199, 0.12)',
+            borderColor: '#2563EB',
+            backgroundColor: 'rgba(37, 99, 235, 0.10)',
             borderWidth: 2.2,
             pointRadius: 3,
+            pointBackgroundColor: '#2563EB',
             tension: 0.32
           },
           {
-            label: '2026 (LITARU)',
-            data: data2026,
-            borderColor: '#D97706',
-            backgroundColor: 'rgba(217, 119, 6, 0.16)',
-            borderWidth: 3,
-            pointRadius: 4,
-            pointBackgroundColor: '#D97706',
-            fill: true,
+            label: '2024',
+            data: series.y2024,
+            borderColor: '#DC2626',
+            backgroundColor: 'rgba(220, 38, 38, 0.08)',
+            borderWidth: 2,
+            borderDash: [4, 4],
+            pointRadius: 2.5,
+            pointBackgroundColor: '#DC2626',
             tension: 0.32
           }
         ];
