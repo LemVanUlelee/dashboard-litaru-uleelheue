@@ -136,6 +136,10 @@
         </label>
 
         <!-- Connect Google Sheets Modal Trigger -->
+        <button type="button" id="btnSyncSheetModal" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xs transition cursor-pointer" title="Hubungkan ke Google Sheets Live">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
         <!-- Connect Google Sheets Direct Sync Button -->
         <button type="button" id="btnSyncSheet" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xs transition cursor-pointer" title="Tarik data terbaru dari Google Sheets">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -161,6 +165,34 @@
            KOLOM KIRI (4 of 12 cols): Trip & Pnp + YoY 2024-2026
            ===================================================================== -->
       <section class="lg:col-span-4 flex flex-col justify-between gap-2 lg:h-full min-h-0">
+
+        <!-- Block 0: Jadwal Kedatangan Kapal (Compact Bar + Trigger Modal) -->
+        <div class="glass-card rounded-lg overflow-hidden shrink-0 border-l-4 border-l-sky-500">
+          <div class="bg-gradient-to-r from-[#0F294A] to-[#163A66] text-white px-3 py-1.5 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-sky-500/25 border border-sky-400/30 shrink-0">
+                <svg class="w-3.5 h-3.5 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-6h14l2 6M5 17a2 2 0 002 2h10a2 2 0 002-2M12 5v6m-4-3h8" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-sky-200 leading-none">
+                  Jadwal Kedatangan Kapal
+                </div>
+                <div id="nextShipTicker" class="text-[11px] font-extrabold text-white truncate leading-tight mt-0.5">
+                  Memuat jadwal kapal...
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btnOpenScheduleModal"
+              class="shrink-0 px-2.5 py-1 rounded-md text-[10px] font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer shadow-xs"
+            >
+              Lihat Semua (<span id="scheduleCountBadge">0</span>)
+            </button>
+          </div>
+        </div>
 
         <!-- Block 1: Jml Trip dan Pnp -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
@@ -340,13 +372,13 @@
       </section>
 
       <!-- =====================================================================
-           KOLOM KANAN (4 of 12 cols): Keluhan, Kecelakaan, Cuaca BMKG
+           KOLOM KANAN (4 of 12 cols): Keluhan, Kecelakaan, & Cuaca Real-Time
            ===================================================================== -->
       <section class="lg:col-span-4 flex flex-col justify-between gap-2 lg:h-full min-h-0">
 
-        <!-- Top: Monitoring Keluhan Masyarakat -->
+        <!-- Monitoring Keluhan Masyarakat -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+          <div class="bg-[#0F294A] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Monitoring Keluhan Masyarakat
             </h2>
@@ -356,9 +388,9 @@
             <table class="w-full text-[11px] border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Kategori</th>
-                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[20%]">Jumlah</th>
-                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[46%]">Uraian</th>
+                  <th class="text-left py-1 px-2 font-bold w-[34%]">Kategori</th>
+                  <th class="text-center py-1 px-2 font-bold border-l border-slate-200 w-[20%]">Jumlah</th>
+                  <th class="text-left py-1 px-2 font-bold border-l border-slate-200 w-[46%]">Uraian</th>
                 </tr>
               </thead>
               <tbody id="keluhanTableBody" class="divide-y divide-slate-200"></tbody>
@@ -366,9 +398,9 @@
           </div>
         </div>
 
-        <!-- Middle: Monitoring Kecelakaan (Area | Kejadian | Keterangan) -->
+        <!-- Monitoring Kecelakaan -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+          <div class="bg-[#0F294A] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Monitoring Kecelakaan
             </h2>
@@ -378,9 +410,9 @@
             <table class="w-full text-[11px] border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Area</th>
-                  <th class="text-center py-1.5 px-2 font-bold border-l border-slate-200 w-[20%]">Kejadian</th>
-                  <th class="text-left py-1.5 px-2.5 font-bold border-l border-slate-200 w-[46%]">Keterangan</th>
+                  <th class="text-left py-1 px-2 font-bold w-[34%]">Area</th>
+                  <th class="text-center py-1 px-2 font-bold border-l border-slate-200 w-[20%]">Kejadian</th>
+                  <th class="text-left py-1 px-2 font-bold border-l border-slate-200 w-[46%]">Keterangan</th>
                 </tr>
               </thead>
               <tbody id="kecelakaanTableBody" class="divide-y divide-slate-200"></tbody>
@@ -388,15 +420,15 @@
           </div>
         </div>
 
-        <!-- Bottom: Monitoring Kondisi Cuaca (Real-Time) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col flex-1 min-h-[120px]">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+        <!-- Monitoring Kondisi Cuaca (Real-Time) -->
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-[#0F294A] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Monitoring Kondisi Cuaca
             </h2>
             <span id="weatherSourceBadge" class="text-[10px] text-emerald-300 font-semibold">Real-Time • Ulee Lheue</span>
           </div>
-          <div id="cuacaContainer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-xs flex-1">
+          <div id="cuacaContainer" class="grid grid-cols-3 divide-x divide-slate-200 text-xs">
             <!-- Populated via JS (Open-Meteo Real-Time) -->
           </div>
         </div>
@@ -482,6 +514,58 @@
   </div>
 
   <!-- =======================================================================
+       MODAL 2: JADWAL KEDATANGAN KAPAL (LENGKAP)
+       ======================================================================= -->
+  <div id="scheduleModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0F294A] via-[#13345D] to-[#0F294A] text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display text-sm sm:text-base font-extrabold uppercase tracking-wide">
+            Jadwal Kedatangan Kapal
+          </h3>
+          <p class="text-[11px] text-sky-200 flex items-center gap-2 mt-0.5">
+            <span>Pelabuhan Penyeberangan Ulee Lheue</span>
+            <span id="scheduleSourceBadge" class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-semibold">
+              Memuat...
+            </span>
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnRefreshSchedule" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white cursor-pointer transition">
+            Refresh
+          </button>
+          <button type="button" id="btnCloseSchedule" class="text-sky-200 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Tutup jadwal kapal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1">
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-[#0F294A] text-white">
+                <th class="py-2.5 px-3 text-center font-bold w-12">No.</th>
+                <th class="py-2.5 px-3 text-left font-bold">Nama Kapal</th>
+                <th class="py-2.5 px-3 text-center font-bold">Jam Kedatangan</th>
+                <th class="py-2.5 px-3 text-center font-bold">Jenis Kapal</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleModalTableBody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[10px] text-slate-500 text-right mt-2">
+          * Jadwal dapat berubah sewaktu-waktu sesuai kondisi operasional &amp; cuaca.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        APPLICATION LOGIC & PRE-POPULATED LITARU 2026/2027 DATASET
        ======================================================================= -->
   <script>
@@ -492,70 +576,18 @@
       const GAS_URL_KEY = 'litaru_ulee_lheue_gas_url_v1';
       // Optional: paste your Apps Script Web App URL here before uploading to GitHub Pages
       const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyiO6WqNZgT1RNytK-nIYn28X4uUy77xQAd4h6l-xFkVgtDc08CWrLg8mkTKUb5RZzpVQ/exec';
-
-      // Helper: Auto-select today's date inside 18 Des 2026 - 6 Jan 2027, fallback to 18 Des (H-7)
-      function getDefaultActiveDayByToday() {
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const start = new Date(2026, 11, 18); // 18 Des 2026
-        const end = new Date(2027, 0, 6);    // 06 Jan 2027
-        const codes = [
-          'H-7', 'H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'H-1', 'H', 'H+1', 'H+2',
-          'H+3', 'H+4', 'H+5', 'H+6', 'H+7', 'H+8', 'H+9', 'H+10', 'H+11', 'H+12'
-        ];
-        if (today < start || today > end) return 'H-7'; // Auto ke 18 Des
-        const diffDays = Math.round((today - start) / 86400000);
-        return codes[Math.min(Math.max(diffDays, 0), codes.length - 1)] || 'H-7';
-      }
-
-      // Default realistic dataset aligned with Master_Dashboard_LITARU_2026_2027
-      const DEFAULT_STATE = {
-        activeDay: getDefaultActiveDayByToday(),
-        chartMetric: 'pnp',
-        trips: [
-          {
-            id: 'ulee_lheue',
-            label: 'Dari Ulee Lheue',
-            sublabel: 'Rute Balohan',
-            cepatTrip: 3,
-            cepatPnp: 742,
-            asdpTrip: 3,
-            asdpPnp: 1206
-          },
-          {
-            id: 'balohan',
-            label: 'Dari Balohan',
-            sublabel: 'Rute Ulee Lheue',
-            cepatTrip: 3,
-            cepatPnp: 685,
-            asdpTrip: 3,
-            asdpPnp: 1094
-          },
-          {
-            id: 'pulo_aceh',
-            label: 'Ulee Lheue - Pulo Aceh',
-            sublabel: 'KMP. Papuyu',
-            cepatTrip: 0,
-            cepatPnp: 0,
-            asdpTrip: 2,
-            asdpPnp: 148
-          }
-        ],
-        yoy: [
-          { year: '2024', pnpDaily: 3180, pnpPeriod: 16420, r2Daily: 412, r2Period: 2150, r4Daily: 168, r4Period: 890 },
-          { year: '2025', pnpDaily: 3490, pnpPeriod: 18110, r2Daily: 455, r2Period: 2380, r4Daily: 184, r4Period: 965 },
-          { year: '2026', pnpDaily: 3875, pnpPeriod: 19840, r2Daily: 504, r2Period: 2610, r4Daily: 203, r4Period: 1045 }
-        ],
-        trend: {
-          dates: [
-            '18 Des', '19 Des', '20 Des', '21 Des', '22 Des', '23 Des', '24 Des', '25 Des', '26 Des', '27 Des',
-            '28 Des', '29 Des', '30 Des', '31 Des', '01 Jan', '02 Jan', '03 Jan', '04 Jan', '05 Jan', '06 Jan'
-          ],
-          codes: [
-            'H-7', 'H-6', 'H-5', 'H-4', 'H-3', 'H-2', 'H-1', 'H', 'H+1', 'H+2',
-            'H+3', 'H+4', 'H+5', 'H+6', 'H+7', 'H+8', 'H+9', 'H+10', 'H+11', 'H+12'
-          ],
-          pnp: {
+      // URL API Jadwal Kedatangan Kapal (ganti ke URL /exec permanen jika sudah diterima dari rekan Anda)
+      const SHIP_SCHEDULE_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuqEQVKkSm__UGg2_jnEVG67gD-22DFoOvSUwvshwPkmYvA7IVa_aRGZmGI_3-0OukAiyFEkHeMz99hZH98uEyfHxr1FSlfdyImgjD4ocN8TXPkEPTSipIe_BMNkV_H9NlkRKKyy7HZG242mO-0kWQ8JSP5D6FL3VmG4reYWIg2oXeWNvjHzJWxPOuLyOp_HL2te9axgLoSsz3dQtfYFchsMhMTfz_UES-cukW7c5x4-fdoaEJi5OhzT1OP80wrouHH33EsJB0bTaTMaGQhsm_mcsgiHew&lib=MMQNzrL-XmhCXua-DOXgSG1nDM_qC8UAF';
+      const DEFAULT_SHIP_SCHEDULE = [
+        { nama: 'Exp Bahari 2F', jam: '08.45', jenis: 'Kapal Cepat' },
+        { nama: 'KMP. Aceh Hebat 2', jam: '10.00', jenis: 'Feri RoRo' },
+        { nama: 'KMP. BRR', jam: '13.00', jenis: 'Feri RoRo' },
+        { nama: 'Exp Bahari 2C', jam: '15.15', jenis: 'Kapal Cepat' },
+        { nama: 'KMP. Aceh Hebat 2', jam: '16.00', jenis: 'Feri RoRo' },
+        { nama: 'Exp Bahari 2F', jam: '17.15', jenis: 'Kapal Cepat' },
+        { nama: 'KMP. BRR', jam: '19.00', jenis: 'Feri RoRo' }
+      ];
+      let shipSchedule = DEFAULT_SHIP_SCHEDULE.slice();
             y2024: [1650, 1890, 2120, 2340, 2580, 2890, 3180, 2740, 2610, 2850, 3120, 3340, 3590, 3420, 2980, 3290, 3680, 3410, 2760, 2190],
             y2025: [1820, 2050, 2310, 2560, 2840, 3160, 3490, 2980, 2840, 3090, 3380, 3620, 3890, 3710, 3240, 3580, 3990, 3690, 2990, 2380],
             y2026: [1980, 2240, 2510, 2790, 3120, 3490, 3875, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -802,15 +834,90 @@
           .replace(/"/g, '&quot;');
       }
 
-      // 1. Render Jml Trip dan Pnp Table
-      function renderTrips() {
-        const tbody = document.getElementById('tripPnpTableBody');
-        const badge = document.getElementById('badgeTripDay');
-        const activeCode = state.activeDay || 'H-1';
-        const activeDate = DAY_DATE_MAP[activeCode] || '24 Des';
-        if (badge) {
-          badge.textContent = `${activeCode} (${activeDate})`;
+      // Normalize various JSON shapes from ship schedule Apps Script
+      function normalizeScheduleItems(raw) {
+        const list = Array.isArray(raw)
+          ? raw
+          : (raw && Array.isArray(raw.data) ? raw.data : (raw && Array.isArray(raw.jadwal) ? raw.jadwal : []));
+        return list.map((item) => {
+          if (!item || typeof item !== 'object') return null;
+          const nama = String(item.nama || item.nama_kapal || item.namaKapal || item.kapal || item['Nama Kapal'] || '').trim();
+          const jam = String(item.jam || item.jam_kedatangan || item.jamKedatangan || item.waktu || item['Jam Kedatangan'] || '').trim();
+          const jenis = String(item.jenis || item.jenis_kapal || item.jenisKapal || item.tipe || item['Jenis Kapal'] || 'Feri RoRo').trim();
+          if (!nama && !jam) return null;
+          return { nama: nama || '-', jam: jam || '-', jenis: jenis || 'Feri RoRo' };
+        }).filter(Boolean);
+      }
+
+      function renderShipSchedule() {
+        const ticker = document.getElementById('nextShipTicker');
+        const countBadge = document.getElementById('scheduleCountBadge');
+        const tbody = document.getElementById('scheduleModalTableBody');
+
+        if (countBadge) countBadge.textContent = String(shipSchedule.length);
+        if (ticker) {
+          if (!shipSchedule.length) {
+            ticker.textContent = 'Belum ada jadwal hari ini';
+          } else {
+            const first = shipSchedule[0];
+            ticker.innerHTML = `Next: <span class="text-amber-300">${escapeHtml(first.nama)}</span> (${escapeHtml(first.jam)})`;
+          }
         }
+
+        if (tbody) {
+          if (!shipSchedule.length) {
+            tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-500">Belum ada data jadwal kedatangan kapal.</td></tr>`;
+          } else {
+            tbody.innerHTML = shipSchedule.map((s, idx) => {
+              const isCepat = String(s.jenis).toLowerCase().includes('cepat');
+              const badgeCls = isCepat
+                ? 'bg-sky-100 text-sky-800 border-sky-200'
+                : 'bg-indigo-100 text-indigo-800 border-indigo-200';
+              return `
+                <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'} hover:bg-sky-50/60 transition">
+                  <td class="py-2.5 px-3 text-center">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-100 text-sky-900 font-bold text-[11px]">${idx + 1}</span>
+                  </td>
+                  <td class="py-2.5 px-3 font-extrabold text-[#0F294A] text-sm">${escapeHtml(s.nama)}</td>
+                  <td class="py-2.5 px-3 text-center font-extrabold text-[#0F294A] text-sm">${escapeHtml(s.jam)}</td>
+                  <td class="py-2.5 px-3 text-center">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">
+                      ${escapeHtml(s.jenis)}
+                    </span>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      async function fetchShipSchedule(silent = true) {
+        const badge = document.getElementById('scheduleSourceBadge');
+        if (!SHIP_SCHEDULE_URL) {
+          renderShipSchedule();
+          if (badge) badge.textContent = 'Default Lokal';
+          return;
+        }
+        try {
+          const res = await fetch(SHIP_SCHEDULE_URL, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          const parsed = normalizeScheduleItems(payload);
+          if (parsed.length) {
+            shipSchedule = parsed;
+            if (badge) badge.textContent = 'Live API';
+            if (!silent) showToast(`Jadwal kapal diperbarui (${parsed.length} jadwal).`);
+          } else {
+            if (badge) badge.textContent = 'Fallback Default';
+          }
+        } catch (err) {
+          console.warn('Ship schedule fetch fallback:', err);
+          if (badge) badge.textContent = 'Fallback (Link sementara)';
+          if (!silent) showToast('Gagal memuat link jadwal (gunakan URL /exec permanen).');
+        }
+        renderShipSchedule();
+      }
 
         tbody.innerHTML = state.trips.map((row) => {
           const isPuloAceh = row.id === 'pulo_aceh';
@@ -1362,10 +1469,32 @@
         fetchFromGoogleSheets(false);
       });
 
-      // Initial render, live weather & auto-sync if Google Sheets Web App URL is configured
+      document.getElementById('btnOpenScheduleModal').addEventListener('click', () => {
+        renderShipSchedule();
+        document.getElementById('scheduleModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseSchedule').addEventListener('click', () => {
+        document.getElementById('scheduleModal').classList.add('hidden');
+      });
+
+      document.getElementById('scheduleModal').addEventListener('click', (e) => {
+        if (e.target.id === 'scheduleModal') {
+          document.getElementById('scheduleModal').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('btnRefreshSchedule').addEventListener('click', () => {
+        fetchShipSchedule(false);
+      });
+
+      // Initial render, live weather, ship schedule & auto-sync if Google Sheets Web App URL is configured
       renderAll();
+      renderShipSchedule();
+      fetchShipSchedule(true);
       fetchRealtimeWeather();
       setInterval(fetchRealtimeWeather, 30 * 60 * 1000); // Refresh weather every 30 min
+      setInterval(() => fetchShipSchedule(true), 15 * 60 * 1000); // Refresh ship schedule every 15 min
       if (getGasUrl()) {
         fetchFromGoogleSheets(true);
         setupAutoRefresh();
