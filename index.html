@@ -69,6 +69,22 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
+    /* Jadwal kapal ringkas: baris ikut melebar kalau ruang lega, tidak menyusut kalau sempit */
+    .jadwal-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .jadwal-row {
+      flex: 1 0 26px;
+      max-height: 40px;
+    }
+    /* Mode padat untuk layar pendek (laptop 768p / browser tidak fullscreen) agar dashboard tetap satu layar */
+    @media (min-width: 1024px) and (max-height: 800px) {
+      #leftCol { gap: 6px; }
+      #leftCol .card-head { padding-top: 3px; padding-bottom: 3px; }
+      #leftCol table th,
+      #leftCol table td { padding-top: 2px; padding-bottom: 2px; }
+    }
   </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
@@ -160,11 +176,47 @@
       <!-- =====================================================================
            KOLOM KIRI (4 of 12 cols): Trip & Pnp + YoY 2024-2026
            ===================================================================== -->
-      <section class="lg:col-span-4 flex flex-col justify-between gap-2 lg:h-full min-h-0">
+      <section id="leftCol" class="lg:col-span-4 flex flex-col justify-between gap-2 lg:h-full min-h-0">
+
+        <!-- Block 0: Jadwal Kapal Hari Ini (ringkas) — klik "Lihat Semua" untuk modal jadwal lengkap.
+             Satu-satunya blok fleksibel di kolom kiri (seperti grafik di tengah & cuaca di kanan):
+             melebar di monitor tinggi, menyusut di laptop; baris yang tidak muat disembunyikan rapi. -->
+        <div id="jadwalCard" class="glass-card rounded-lg overflow-hidden flex flex-col min-h-0 lg:flex-auto lg:min-h-[78px]">
+          <div class="card-head bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
+            <h2 class="font-display text-xs font-bold tracking-wide uppercase">
+              Jadwal Kapal Hari Ini
+            </h2>
+            <div class="flex items-center gap-1.5">
+              <span id="jadwalSourceBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/10 text-sky-200 border border-white/15 tabular-nums">Memuat…</span>
+              <button type="button" id="btnOpenJadwal" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer" title="Tampilkan jadwal keberangkatan &amp; kedatangan lengkap" aria-haspopup="dialog" aria-controls="jadwalModal">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+                </svg>
+                Lihat Semua
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-slate-200 flex-1 min-h-0">
+            <div class="flex flex-col min-h-0">
+              <div class="px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
+                <span class="font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">Keberangkatan<span class="hidden min-[1680px]:inline font-medium normal-case tracking-normal text-slate-500"> → Balohan</span></span>
+                <span id="jadwalInfoBrkt" class="font-medium text-slate-500 tabular-nums whitespace-nowrap"></span>
+              </div>
+              <ul id="jadwalListBrkt" class="jadwal-list relative flex-1 min-h-0 overflow-hidden"></ul>
+            </div>
+            <div class="flex flex-col min-h-0">
+              <div class="px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
+                <span class="font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">Kedatangan<span class="hidden min-[1680px]:inline font-medium normal-case tracking-normal text-slate-500"> ← Balohan</span></span>
+                <span id="jadwalInfoTiba" class="font-medium text-slate-500 tabular-nums whitespace-nowrap"></span>
+              </div>
+              <ul id="jadwalListTiba" class="jadwal-list relative flex-1 min-h-0 overflow-hidden"></ul>
+            </div>
+          </div>
+        </div>
 
         <!-- Block 1: Jml Trip dan Pnp -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col shrink-0">
+          <div class="card-head bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold tracking-wide uppercase">
               Jml Trip dan Pnp
             </h2>
@@ -189,8 +241,8 @@
         </div>
 
         <!-- Block 2: Jml Pnp (2026, 2025, 2024) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col shrink-0">
+          <div class="card-head bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Jml Pnp (Keberangkatan &amp; Kedatangan)
             </h2>
@@ -211,8 +263,8 @@
         </div>
 
         <!-- Block 3: Jml R2 (2026, 2025, 2024) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col shrink-0">
+          <div class="card-head bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Jml R2 (Keberangkatan &amp; Kedatangan)
             </h2>
@@ -233,8 +285,8 @@
         </div>
 
         <!-- Block 4: Jml R4+ (2026, 2025, 2024) -->
-        <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
+        <div class="glass-card rounded-lg overflow-hidden flex flex-col shrink-0">
+          <div class="card-head bg-[#163A66] text-white px-3 py-1 flex items-center justify-between shrink-0">
             <h2 class="font-display text-xs font-bold uppercase tracking-wide">
               Jml R4+ (Keberangkatan &amp; Kedatangan)
             </h2>
@@ -482,6 +534,98 @@
   </div>
 
   <!-- =======================================================================
+       MODAL 2: JADWAL KAPAL LENGKAP (Keberangkatan & Kedatangan)
+       ======================================================================= -->
+  <div id="jadwalModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="jadwalModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-[#0F294A] text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-4 border-b-4 border-amber-400 shrink-0">
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-sky-200 uppercase">Pelabuhan Penyeberangan Ulee Lheue</p>
+          <h3 id="jadwalModalTitle" class="font-display text-base sm:text-xl font-extrabold uppercase tracking-tight leading-tight">Jadwal Keberangkatan &amp; Kedatangan Kapal</h3>
+          <p id="jadwalModalDate" class="text-[11px] text-sky-200/90 font-medium"></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <div id="jadwalModalClock" class="font-display text-2xl sm:text-3xl font-extrabold tabular-nums leading-none">--:--:--</div>
+            <div id="jadwalModalSource" class="text-[10px] text-sky-200 mt-1 tabular-nums"></div>
+          </div>
+          <button type="button" id="btnCloseJadwal" class="text-sky-200 hover:text-white hover:bg-white/10 p-1.5 rounded-lg cursor-pointer" aria-label="Tutup jadwal kapal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3 sm:p-4 overflow-y-auto bg-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+        <section class="glass-card rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
+              </span>
+              <div>
+                <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Keberangkatan</h4>
+                <p class="text-[11px] text-slate-500 font-medium">Ulee Lheue → Balohan (Sabang)</p>
+              </div>
+            </div>
+            <span id="jadwalSummaryBrkt" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
+          </div>
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
+                <th class="py-2 px-3 text-center font-bold w-10">No</th>
+                <th class="py-2 px-3 text-left font-bold">Berangkat</th>
+                <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
+                <th class="py-2 px-3 text-left font-bold">Jenis</th>
+                <th class="py-2 px-3 text-right font-bold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="jadwalTableBrkt" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </section>
+
+        <section class="glass-card rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" /></svg>
+              </span>
+              <div>
+                <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Kedatangan</h4>
+                <p class="text-[11px] text-slate-500 font-medium">Balohan (Sabang) → Ulee Lheue</p>
+              </div>
+            </div>
+            <span id="jadwalSummaryTiba" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
+          </div>
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
+                <th class="py-2 px-3 text-center font-bold w-10">No</th>
+                <th class="py-2 px-3 text-left font-bold">Tiba (Est.)</th>
+                <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
+                <th class="py-2 px-3 text-left font-bold">Jenis</th>
+                <th class="py-2 px-3 text-right font-bold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="jadwalTableTiba" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10px] text-slate-500 shrink-0">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Berikutnya</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>Dalam pelayaran</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Selesai</span>
+          <span id="jadwalDurasiNote" class="text-slate-400"></span>
+        </div>
+        <span>Jadwal dapat berubah sewaktu-waktu sesuai kondisi operasional • Esc / klik di luar untuk menutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        APPLICATION LOGIC & PRE-POPULATED LITARU 2026/2027 DATASET
        ======================================================================= -->
   <script>
@@ -492,6 +636,20 @@
       const GAS_URL_KEY = 'litaru_ulee_lheue_gas_url_v1';
       // Optional: paste your Apps Script Web App URL here before uploading to GitHub Pages
       const HARDCODED_GAS_URL = 'https://script.google.com/macros/s/AKfycbyiO6WqNZgT1RNytK-nIYn28X4uUy77xQAd4h6l-xFkVgtDc08CWrLg8mkTKUb5RZzpVQ/exec';
+
+      // ---- Jadwal Kapal (API Apps Script dari papan jadwal) ----
+      // PENTING: ganti dengan URL Web App yang berakhiran /exec (https://script.google.com/macros/s/.../exec).
+      // Link "script.googleusercontent.com/macros/echo?user_content_key=..." di bawah ini hanya snapshot
+      // sekali jalan (isinya tidak ikut berubah), jadi cuma cocok untuk uji coba.
+      // Bisa juga di-override lewat URL: index.html?jadwal=https://script.google.com/macros/s/.../exec
+      const JADWAL_API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuqEQVKkSm__UGg2_jnEVG67gD-22DFoOvSUwvshwPkmYvA7IVa_aRGZmGI_3-0OukAiyFEkHeMz99hZH98uEyfHxr1FSlfdyImgjD4ocN8TXPkEPTSipIe_BMNkV_H9NlkRKKyy7HZG242mO-0kWQ8JSP5D6FL3VmG4reYWIg2oXeWNvjHzJWxPOuLyOp_HL2te9axgLoSsz3dQtfYFchsMhMTfz_UES-cukW7c5x4-fdoaEJi5OhzT1OP80wrouHH33EsJB0bTaTMaGQhsm_mcsgiHew&lib=MMQNzrL-XmhCXua-DOXgSG1nDM_qC8UAF';
+      const JADWAL_CACHE_KEY = 'litaru_ulee_lheue_jadwal_cache_v1';
+      // API hanya memuat jam BERANGKAT. Jam tiba di Ulee Lheue = jam berangkat dari Balohan + durasi layar.
+      // Samakan angka ini dengan papan Jadwal Kedatangan (RoRo ±2 jam, Kapal Cepat ±45 menit).
+      const DURASI_LAYAR_MENIT = { roro: 120, cepat: 45 };
+      const JADWAL_REFRESH_MS = 60 * 1000;          // tarik ulang data API tiap 1 menit
+      const JADWAL_STALE_MENIT = 30;                // badge kuning bila data API tidak berubah > 30 menit
+      const JADWAL_MODAL_AUTOCLOSE_MS = 3 * 60 * 1000; // modal tertutup sendiri bila didiamkan 3 menit (layar posko kembali ke dashboard)
 
       // Helper: Auto-select today's date inside 18 Des 2026 - 6 Jan 2027, fallback to 18 Des (H-7)
       function getDefaultActiveDayByToday() {
@@ -1219,6 +1377,402 @@
         });
       }
 
+      // 6b. JADWAL KAPAL — compact card (kolom kiri) + modal lengkap
+      let jadwalState = { brkt: [], tiba: [], tanggal: null, source: 'loading', loaded: false };
+      let jadwalClockTimer = null;
+      let jadwalIdleTimer = null;
+      let jadwalFitRaf = null;
+
+      function getJadwalUrl() {
+        try {
+          const fromQuery = new URLSearchParams(window.location.search).get('jadwal');
+          if (fromQuery) return fromQuery.trim();
+        } catch (e) {
+          // Ignore URL parsing issues
+        }
+        return JADWAL_API_URL || '';
+      }
+
+      function parseJamToMin(raw) {
+        const m = String(raw ?? '').match(/(\d{1,2})\s*[.:]\s*(\d{2})/);
+        if (!m) return null;
+        return Number(m[1]) * 60 + Number(m[2]);
+      }
+
+      function minToJam(min) {
+        const t = ((Math.round(min) % 1440) + 1440) % 1440;
+        return String(Math.floor(t / 60)).padStart(2, '0') + '.' + String(t % 60).padStart(2, '0');
+      }
+
+      function getNowMin() {
+        const d = new Date();
+        return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+      }
+
+      function fmtCountdown(diffMin) {
+        const m = Math.max(0, Math.ceil(diffMin));
+        if (m < 60) return `${m} mnt`;
+        const h = Math.floor(m / 60);
+        const r = m % 60;
+        return r ? `${h}j ${r}m` : `${h} jam`;
+      }
+
+      // "12/20/2026 0:54:54" (format Apps Script: bulan/tanggal/tahun) -> Date
+      function parseApiTanggal(raw) {
+        const m = String(raw ?? '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+        if (!m) return null;
+        let mon = Number(m[1]);
+        let day = Number(m[2]);
+        if (mon > 12) { const t = mon; mon = day; day = t; }
+        const d = new Date(Number(m[3]), mon - 1, day, Number(m[4]), Number(m[5]), Number(m[6] || 0));
+        return isNaN(d.getTime()) ? null : d;
+      }
+
+      function normalizeJadwal(rows) {
+        const brkt = [];
+        const tiba = [];
+        (rows || []).forEach((r) => {
+          const dep = parseJamToMin(r['Jam']);
+          if (dep === null) return;
+          const jenisRaw = String(r['Jenis Kapal'] ?? '').trim();
+          const jenis = jenisRaw.toLowerCase().includes('cepat') ? 'cepat' : 'roro';
+          const item = {
+            nama: String(r['Nama Kapal'] ?? '-').trim() || '-',
+            jenis,
+            jenisLabel: jenisRaw || (jenis === 'cepat' ? 'Kapal Cepat' : 'Feri RoRo'),
+            dep
+          };
+          // Tujuan "Ulee Lheue" = kapal dari Balohan menuju Ulee Lheue (kedatangan); selain itu = keberangkatan dari Ulee Lheue
+          if (String(r['Tujuan'] ?? '').toLowerCase().includes('ulee')) {
+            tiba.push(Object.assign(item, { arr: dep + (DURASI_LAYAR_MENIT[jenis] || 120) }));
+          } else {
+            brkt.push(item);
+          }
+        });
+        brkt.sort((a, b) => a.dep - b.dep);
+        tiba.sort((a, b) => a.arr - b.arr);
+        return { brkt, tiba };
+      }
+
+      // Status tiap baris terhadap jam sekarang: past | sailing (khusus kedatangan) | upcoming, plus penanda "berikutnya"
+      function withStatus(list, isTiba, nowMin) {
+        let nextFound = false;
+        return list.map((it) => {
+          const t = isTiba ? it.arr : it.dep;
+          let st = 'upcoming';
+          if (t <= nowMin) st = 'past';
+          else if (isTiba && it.dep <= nowMin) st = 'sailing';
+          let isNext = false;
+          if (st !== 'past' && !nextFound) { isNext = true; nextFound = true; }
+          return Object.assign({}, it, { t, st, isNext });
+        });
+      }
+
+      function jenisBadge(r, compact) {
+        const isCepat = r.jenis === 'cepat';
+        const label = compact ? (isCepat ? 'Cepat' : 'RoRo') : r.jenisLabel;
+        const cls = isCepat ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        const size = compact ? 'text-[9px] px-1.5 py-px' : 'text-[11px] px-2 py-0.5';
+        return `<span class="inline-block rounded font-bold border whitespace-nowrap ${size} ${cls}">${escapeHtml(label)}</span>`;
+      }
+
+      function jadwalBadgeInfo() {
+        const jam = jadwalState.tanggal
+          ? jadwalState.tanggal.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        if (jadwalState.source === 'loading') {
+          return { text: 'Memuat…', cls: 'bg-white/10 text-sky-200 border-white/15', title: '' };
+        }
+        if (jadwalState.source === 'error') {
+          return { text: 'Gagal memuat', cls: 'bg-rose-500/25 text-rose-100 border-rose-400/40', title: 'API jadwal tidak bisa diakses dan belum ada data tersimpan.' };
+        }
+        if (jadwalState.source === 'cache') {
+          return { text: `Offline${jam ? ' • ' + jam : ''}`, cls: 'bg-rose-500/25 text-rose-100 border-rose-400/40', title: 'API jadwal tidak bisa diakses; menampilkan data terakhir yang tersimpan.' };
+        }
+        const ageMin = jadwalState.tanggal ? (Date.now() - jadwalState.tanggal.getTime()) / 60000 : 0;
+        if (ageMin > JADWAL_STALE_MENIT) {
+          return { text: `Data ${jam} (lama)`, cls: 'bg-amber-400/25 text-amber-100 border-amber-300/40', title: 'Data dari API tidak berubah lebih dari 30 menit. Pastikan JADWAL_API_URL memakai URL /exec, bukan link echo.' };
+        }
+        return { text: jam ? `Update ${jam}` : 'Live', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30', title: 'Data jadwal tersinkron dari Google Sheets.' };
+      }
+
+      function renderJadwalCompact() {
+        const nowMin = getNowMin();
+        const badge = document.getElementById('jadwalSourceBadge');
+        if (badge) {
+          const b = jadwalBadgeInfo();
+          badge.textContent = b.text;
+          badge.title = b.title;
+          badge.className = `text-[10px] font-semibold px-1.5 py-0.5 rounded border tabular-nums whitespace-nowrap ${b.cls}`;
+        }
+
+        [
+          { key: 'brkt', listId: 'jadwalListBrkt', infoId: 'jadwalInfoBrkt', isTiba: false },
+          { key: 'tiba', listId: 'jadwalListTiba', infoId: 'jadwalInfoTiba', isTiba: true }
+        ].forEach(({ key, listId, infoId, isTiba }) => {
+          const ul = document.getElementById(listId);
+          const info = document.getElementById(infoId);
+          if (!ul) return;
+          const rows = withStatus(jadwalState[key], isTiba, nowMin);
+
+          if (!rows.length) {
+            const msg = jadwalState.source === 'loading' ? 'Memuat jadwal…' : 'Belum ada data jadwal';
+            ul.innerHTML = `<li class="flex-1 flex items-center justify-center text-[11px] text-slate-400 py-2">${msg}</li>`;
+            if (info) info.textContent = '';
+            return;
+          }
+
+          ul.innerHTML = rows.map((r) => {
+            let rowCls = 'bg-white';
+            let dotCls = 'bg-slate-300';
+            let timeCls = 'text-slate-900';
+            let nameCls = 'text-slate-700';
+            if (r.st === 'past') {
+              rowCls = 'bg-white opacity-45';
+              timeCls = 'text-slate-400';
+              nameCls = 'text-slate-400';
+            } else if (r.st === 'sailing') {
+              dotCls = 'bg-sky-500 animate-pulse';
+              timeCls = 'text-sky-700';
+            } else {
+              dotCls = 'bg-emerald-500';
+            }
+            if (r.isNext) {
+              rowCls = 'bg-amber-50 shadow-[inset_3px_0_0_#F59E0B]';
+              if (r.st !== 'sailing') dotCls = 'bg-amber-500';
+              nameCls = 'text-slate-900';
+            }
+            const tag = r.st === 'sailing'
+              ? '<span class="inline-block rounded font-bold text-[9px] px-1.5 py-px bg-sky-600 text-white whitespace-nowrap">Berlayar</span>'
+              : jenisBadge(r, true);
+            const title = isTiba
+              ? `${r.nama} • berangkat Balohan ${minToJam(r.dep)} • estimasi tiba ${minToJam(r.arr)}`
+              : `${r.nama} • berangkat ${minToJam(r.dep)} ke Balohan`;
+            return `
+              <li class="jadwal-row flex items-center gap-2 px-2.5 border-b border-slate-100 ${rowCls}" data-state="${r.st}" title="${escapeHtml(title)}">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotCls}"></span>
+                <span class="font-display font-extrabold text-[13px] tabular-nums shrink-0 ${timeCls}">${minToJam(r.t)}</span>
+                <span class="flex-1 min-w-0 truncate text-[11px] font-semibold ${nameCls}">${escapeHtml(r.nama)}</span>
+                ${tag}
+              </li>
+            `;
+          }).join('');
+
+          if (info) {
+            const next = rows.find((r) => r.isNext);
+            info.innerHTML = next
+              ? `${next.st === 'sailing' ? 'tiba' : 'berikutnya'} <b class="font-bold text-slate-800">${fmtCountdown(next.t - nowMin)}</b>`
+              : '<span class="font-semibold text-emerald-700">selesai hari ini</span>';
+          }
+        });
+
+        fitJadwalLists();
+      }
+
+      // Tampilkan sebanyak mungkin baris utuh: geser daftar ke jadwal berikutnya dan sembunyikan baris yang terpotong.
+      function fitJadwalLists() {
+        ['jadwalListBrkt', 'jadwalListTiba'].forEach((id) => {
+          const ul = document.getElementById(id);
+          if (!ul) return;
+          const items = Array.from(ul.querySelectorAll('.jadwal-row'));
+          ul.scrollTop = 0;
+          items.forEach((li) => { li.style.visibility = ''; });
+          if (!items.length) return;
+
+          const viewH = ul.clientHeight;
+          const rowH = items[0].offsetHeight || 26;
+          const capacity = Math.max(1, Math.floor((viewH + 1) / rowH));
+          let target = items.findIndex((li) => li.dataset.state !== 'past');
+          if (target < 0) target = items.length - 1;
+          // Kalau muat >= 3 baris, sisakan 1 jadwal yang baru lewat sebagai konteks
+          const start = capacity >= 3 ? Math.max(0, target - 1) : target;
+          const maxScroll = Math.max(0, ul.scrollHeight - viewH);
+          ul.scrollTop = Math.min(items[start].offsetTop, maxScroll);
+
+          const st = ul.scrollTop;
+          items.forEach((li) => {
+            const top = li.offsetTop - st;
+            const bottom = top + li.offsetHeight;
+            li.style.visibility = top >= -1 && bottom <= viewH + 1 ? '' : 'hidden';
+          });
+        });
+      }
+
+      function scheduleFitJadwal() {
+        if (jadwalFitRaf) cancelAnimationFrame(jadwalFitRaf);
+        jadwalFitRaf = requestAnimationFrame(() => {
+          jadwalFitRaf = null;
+          fitJadwalLists();
+        });
+      }
+
+      function renderJadwalModal() {
+        const nowMin = getNowMin();
+        const dateEl = document.getElementById('jadwalModalDate');
+        if (dateEl) {
+          dateEl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        const srcEl = document.getElementById('jadwalModalSource');
+        if (srcEl) {
+          const b = jadwalBadgeInfo();
+          srcEl.textContent = b.text;
+          srcEl.title = b.title;
+        }
+        const durEl = document.getElementById('jadwalDurasiNote');
+        if (durEl) {
+          durEl.textContent = `• Jam tiba = jam berangkat dari Balohan + durasi (RoRo ±${fmtCountdown(DURASI_LAYAR_MENIT.roro)}, Kapal Cepat ±${fmtCountdown(DURASI_LAYAR_MENIT.cepat)})`;
+        }
+
+        [
+          { key: 'brkt', tbodyId: 'jadwalTableBrkt', sumId: 'jadwalSummaryBrkt', isTiba: false },
+          { key: 'tiba', tbodyId: 'jadwalTableTiba', sumId: 'jadwalSummaryTiba', isTiba: true }
+        ].forEach(({ key, tbodyId, sumId, isTiba }) => {
+          const tbody = document.getElementById(tbodyId);
+          const sum = document.getElementById(sumId);
+          if (!tbody) return;
+          const rows = withStatus(jadwalState[key], isTiba, nowMin);
+
+          if (!rows.length) {
+            const msg = jadwalState.source === 'loading' ? 'Memuat jadwal…' : 'Belum ada data jadwal dari API.';
+            tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">${msg}</td></tr>`;
+            if (sum) sum.textContent = '';
+            return;
+          }
+
+          tbody.innerHTML = rows.map((r, i) => {
+            let rowCls = 'bg-white';
+            let chip = '<span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Terjadwal</span>';
+            if (r.st === 'past') {
+              rowCls = 'bg-white opacity-50';
+              chip = `<span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">${isTiba ? 'Sudah Tiba' : 'Sudah Berangkat'}</span>`;
+            } else if (r.st === 'sailing') {
+              chip = '<span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold bg-sky-600 text-white"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>Dalam Pelayaran</span>';
+            } else if (r.isNext) {
+              chip = `<span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-400 text-slate-950 whitespace-nowrap">Berikutnya • ${fmtCountdown(r.t - nowMin)}</span>`;
+            }
+            if (r.isNext) rowCls = 'bg-amber-50 shadow-[inset_4px_0_0_#F59E0B]';
+            const sub = isTiba
+              ? `<div class="text-[10px] text-slate-500 font-medium tabular-nums">brkt Balohan ${minToJam(r.dep)}</div>`
+              : '';
+            return `
+              <tr class="${rowCls}">
+                <td class="py-2 px-3 text-center">
+                  <span class="inline-flex w-6 h-6 items-center justify-center rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${i + 1}</span>
+                </td>
+                <td class="py-2 px-3">
+                  <div class="font-display text-lg font-extrabold text-[#0F294A] tabular-nums leading-tight">${minToJam(r.t)}</div>
+                  ${sub}
+                </td>
+                <td class="py-2 px-3 font-bold text-slate-900 text-[13px] whitespace-nowrap">${escapeHtml(r.nama)}</td>
+                <td class="py-2 px-3">${jenisBadge(r, false)}</td>
+                <td class="py-2 px-3 text-right whitespace-nowrap">${chip}</td>
+              </tr>
+            `;
+          }).join('');
+
+          if (sum) {
+            const sisa = rows.filter((r) => r.st !== 'past').length;
+            sum.innerHTML = `${rows.length} jadwal<br/><span class="${sisa ? 'text-amber-700' : 'text-emerald-700'}">${sisa ? sisa + ' tersisa' : 'selesai hari ini'}</span>`;
+          }
+        });
+      }
+
+      function isJadwalModalOpen() {
+        const m = document.getElementById('jadwalModal');
+        return !!m && !m.classList.contains('hidden');
+      }
+
+      function renderJadwal() {
+        renderJadwalCompact();
+        if (isJadwalModalOpen()) renderJadwalModal();
+      }
+
+      function updateJadwalModalClock() {
+        const el = document.getElementById('jadwalModalClock');
+        if (!el) return;
+        const d = new Date();
+        el.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+      }
+
+      function resetJadwalIdle() {
+        clearTimeout(jadwalIdleTimer);
+        jadwalIdleTimer = setTimeout(closeJadwalModal, JADWAL_MODAL_AUTOCLOSE_MS);
+      }
+
+      function openJadwalModal() {
+        const m = document.getElementById('jadwalModal');
+        if (!m) return;
+        renderJadwalModal();
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        updateJadwalModalClock();
+        clearInterval(jadwalClockTimer);
+        jadwalClockTimer = setInterval(updateJadwalModalClock, 1000);
+        resetJadwalIdle();
+        const closeBtn = document.getElementById('btnCloseJadwal');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeJadwalModal() {
+        const m = document.getElementById('jadwalModal');
+        if (!m || m.classList.contains('hidden')) return;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        clearInterval(jadwalClockTimer);
+        clearTimeout(jadwalIdleTimer);
+      }
+
+      function applyJadwalPayload(payload, source) {
+        const norm = normalizeJadwal(payload.data);
+        jadwalState.brkt = norm.brkt;
+        jadwalState.tiba = norm.tiba;
+        jadwalState.tanggal = parseApiTanggal(payload.tanggal);
+        jadwalState.source = source;
+        jadwalState.loaded = true;
+        renderJadwal();
+      }
+
+      async function fetchJadwalKapal() {
+        const url = getJadwalUrl();
+        if (!url) {
+          jadwalState.source = jadwalState.loaded ? 'cache' : 'error';
+          renderJadwal();
+          return;
+        }
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          if (!payload || String(payload.status).toLowerCase() !== 'success' || !Array.isArray(payload.data)) {
+            throw new Error('Format JSON jadwal tidak sesuai');
+          }
+          applyJadwalPayload(payload, 'live');
+          try {
+            localStorage.setItem(JADWAL_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload }));
+          } catch (e) {
+            // Ignore storage issues
+          }
+        } catch (err) {
+          console.warn('Jadwal kapal fallback:', err);
+          if (jadwalState.loaded) {
+            jadwalState.source = 'cache';
+            renderJadwal();
+            return;
+          }
+          try {
+            const cached = JSON.parse(localStorage.getItem(JADWAL_CACHE_KEY) || 'null');
+            if (cached && cached.payload) {
+              applyJadwalPayload(cached.payload, 'cache');
+              return;
+            }
+          } catch (e) {
+            // Ignore storage issues
+          }
+          jadwalState.source = 'error';
+          renderJadwal();
+        }
+      }
+
       // 7. Editor Modal Builder & Saver
       function openEditorModal() {
         // Trips
@@ -1337,6 +1891,7 @@
         renderSopCallout();
         renderRightMonitoring();
         renderTrendChart();
+        renderJadwal();
       }
 
       // Bind Global UI Controls
@@ -1362,10 +1917,37 @@
         fetchFromGoogleSheets(false);
       });
 
+      // Jadwal kapal: buka/tutup modal (tombol, Esc, klik area gelap), auto-tutup bila didiamkan
+      document.getElementById('btnOpenJadwal').addEventListener('click', openJadwalModal);
+      document.getElementById('btnCloseJadwal').addEventListener('click', closeJadwalModal);
+      const jadwalModalEl = document.getElementById('jadwalModal');
+      jadwalModalEl.addEventListener('click', (e) => {
+        if (e.target === jadwalModalEl) closeJadwalModal();
+      });
+      ['pointermove', 'pointerdown', 'wheel', 'keydown'].forEach((evt) => {
+        jadwalModalEl.addEventListener(evt, () => { if (isJadwalModalOpen()) resetJadwalIdle(); }, { passive: true });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isJadwalModalOpen()) closeJadwalModal();
+      });
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(scheduleFitJadwal);
+        ['jadwalListBrkt', 'jadwalListTiba'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) ro.observe(el);
+        });
+      } else {
+        window.addEventListener('resize', scheduleFitJadwal);
+      }
+
       // Initial render, live weather & auto-sync if Google Sheets Web App URL is configured
       renderAll();
       fetchRealtimeWeather();
       setInterval(fetchRealtimeWeather, 30 * 60 * 1000); // Refresh weather every 30 min
+      fetchJadwalKapal();
+      setInterval(fetchJadwalKapal, JADWAL_REFRESH_MS);
+      setInterval(renderJadwal, 30 * 1000); // perbarui status "berikutnya / berlayar / selesai" tanpa menunggu API
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFitJadwal);
       if (getGasUrl()) {
         fetchFromGoogleSheets(true);
         setupAutoRefresh();
