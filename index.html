@@ -238,6 +238,14 @@
               </tbody>
             </table>
           </div>
+          <div id="vehSummaryBar" class="bg-slate-50 border-t border-slate-200 px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] tabular-nums">
+            <span class="font-bold text-slate-600 uppercase tracking-wide">Kendaraan</span>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span class="text-slate-700">Brkt: <strong class="text-sky-700">0 R2</strong> <span class="text-slate-400">•</span> <strong class="text-sky-700">0 R4+</strong></span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-700">Tiba: <strong class="text-indigo-700">0 R2</strong> <span class="text-slate-400">•</span> <strong class="text-indigo-700">0 R4+</strong></span>
+            </div>
+          </div>
         </div>
 
         <!-- Block 2: Jml Pnp (2026, 2025, 2024) -->
@@ -705,6 +713,10 @@
             asdpPnp: 148
           }
         ],
+        vehSummary: {
+          berangkat: { r2: 0, r4: 0 },
+          tiba: { r2: 0, r4: 0 }
+        },
         yoy: [
           { year: '2024', pnpDaily: 3180, pnpPeriod: 16420, r2Daily: 412, r2Period: 2150, r4Daily: 168, r4Period: 890 },
           { year: '2025', pnpDaily: 3490, pnpPeriod: 18110, r2Daily: 455, r2Period: 2380, r4Daily: 184, r4Period: 965 },
@@ -890,6 +902,7 @@
 
           if (payload && payload.ok) {
             if (Array.isArray(payload.trips) && payload.trips.length) state.trips = payload.trips;
+            if (payload.vehSummary && typeof payload.vehSummary === 'object') state.vehSummary = payload.vehSummary;
             if (Array.isArray(payload.yoy) && payload.yoy.length) state.yoy = payload.yoy;
             if (payload.trend && payload.trend.pnp) state.trend = payload.trend;
             if (Array.isArray(payload.parkirInap) && payload.parkirInap.length) state.parkirInap = payload.parkirInap;
@@ -997,6 +1010,23 @@
             </tr>
           `;
         }).join('');
+
+        const vehBar = document.getElementById('vehSummaryBar');
+        if (vehBar) {
+          const vs = state.vehSummary || {};
+          const brktR2 = (vs.berangkat && vs.berangkat.r2) || 0;
+          const brktR4 = (vs.berangkat && vs.berangkat.r4) || 0;
+          const tibaR2 = (vs.tiba && vs.tiba.r2) || 0;
+          const tibaR4 = (vs.tiba && vs.tiba.r4) || 0;
+          vehBar.innerHTML = `
+            <span class="font-bold text-slate-600 uppercase tracking-wide">Kendaraan</span>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span class="text-slate-700">Brkt: <strong class="text-sky-700">${formatNumber(brktR2)} R2</strong> <span class="text-slate-400">•</span> <strong class="text-sky-700">${formatNumber(brktR4)} R4+</strong></span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-700">Tiba: <strong class="text-indigo-700">${formatNumber(tibaR2)} R2</strong> <span class="text-slate-400">•</span> <strong class="text-indigo-700">${formatNumber(tibaR4)} R4+</strong></span>
+            </div>
+          `;
+        }
       }
 
       // 2. Recalculate YoY from 20-day trend arrays based on selected activeDay
