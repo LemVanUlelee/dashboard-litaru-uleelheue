@@ -557,60 +557,66 @@
         </div>
       </div>
 
-      <div class="p-3 sm:p-4 overflow-y-auto bg-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-        <section class="glass-card rounded-xl overflow-hidden flex flex-col">
-          <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
-              </span>
-              <div>
-                <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Keberangkatan</h4>
-                <p class="text-[11px] text-slate-500 font-medium">Ulee Lheue → Balohan (Sabang)</p>
+      <div class="p-3 sm:p-4 min-h-0 overflow-y-auto overscroll-contain bg-slate-100">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+          <section class="glass-card rounded-xl overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
+                </span>
+                <div>
+                  <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Keberangkatan</h4>
+                  <p class="text-[11px] text-slate-500 font-medium">Ulee Lheue → Balohan (Sabang)</p>
+                </div>
               </div>
+              <span id="jadwalSummaryBrkt" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
             </div>
-            <span id="jadwalSummaryBrkt" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
-          </div>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
-                <th class="py-2 px-3 text-center font-bold w-10">No</th>
-                <th class="py-2 px-3 text-left font-bold">Berangkat</th>
-                <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
-                <th class="py-2 px-3 text-left font-bold">Jenis</th>
-                <th class="py-2 px-3 text-right font-bold">Status</th>
-              </tr>
-            </thead>
-            <tbody id="jadwalTableBrkt" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </section>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-2 px-3 text-center font-bold w-10">No</th>
+                    <th class="py-2 px-3 text-left font-bold">Berangkat</th>
+                    <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
+                    <th class="py-2 px-3 text-left font-bold">Jenis</th>
+                    <th class="py-2 px-3 text-right font-bold">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="jadwalTableBrkt" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
 
-        <section class="glass-card rounded-xl overflow-hidden flex flex-col">
-          <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" /></svg>
-              </span>
-              <div>
-                <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Kedatangan</h4>
-                <p class="text-[11px] text-slate-500 font-medium">Balohan (Sabang) → Ulee Lheue</p>
+          <section class="glass-card rounded-xl overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" /></svg>
+                </span>
+                <div>
+                  <h4 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide leading-tight">Kedatangan</h4>
+                  <p class="text-[11px] text-slate-500 font-medium">Balohan (Sabang) → Ulee Lheue</p>
+                </div>
               </div>
+              <span id="jadwalSummaryTiba" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
             </div>
-            <span id="jadwalSummaryTiba" class="text-[11px] text-slate-600 font-semibold text-right tabular-nums"></span>
-          </div>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
-                <th class="py-2 px-3 text-center font-bold w-10">No</th>
-                <th class="py-2 px-3 text-left font-bold">Tiba (Est.)</th>
-                <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
-                <th class="py-2 px-3 text-left font-bold">Jenis</th>
-                <th class="py-2 px-3 text-right font-bold">Status</th>
-              </tr>
-            </thead>
-            <tbody id="jadwalTableTiba" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </section>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-2 px-3 text-center font-bold w-10">No</th>
+                    <th class="py-2 px-3 text-left font-bold">Tiba (Est.)</th>
+                    <th class="py-2 px-3 text-left font-bold">Nama Kapal</th>
+                    <th class="py-2 px-3 text-left font-bold">Jenis</th>
+                    <th class="py-2 px-3 text-right font-bold">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="jadwalTableTiba" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </div>
 
       <div class="bg-white border-t border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10px] text-slate-500 shrink-0">
