@@ -84,6 +84,9 @@
       #leftCol .card-head { padding-top: 3px; padding-bottom: 3px; }
       #leftCol table th,
       #leftCol table td { padding-top: 2px; padding-bottom: 2px; }
+      #leftCol #vehSummaryBar { padding-top: 1px; padding-bottom: 1px; }
+      #leftCol .jadwal-sub { padding-top: 1px; padding-bottom: 1px; }
+      #leftCol #jadwalCard { min-height: 68px; }
     }
   </style>
 </head>
@@ -198,14 +201,14 @@
           </div>
           <div class="grid grid-cols-2 divide-x divide-slate-200 flex-1 min-h-0">
             <div class="flex flex-col min-h-0">
-              <div class="px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
+              <div class="jadwal-sub px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
                 <span class="font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">Keberangkatan<span class="hidden min-[1680px]:inline font-medium normal-case tracking-normal text-slate-500"> → Balohan</span></span>
                 <span id="jadwalInfoBrkt" class="font-medium text-slate-500 tabular-nums whitespace-nowrap"></span>
               </div>
               <ul id="jadwalListBrkt" class="jadwal-list relative flex-1 min-h-0 overflow-hidden"></ul>
             </div>
             <div class="flex flex-col min-h-0">
-              <div class="px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
+              <div class="jadwal-sub px-2.5 py-1 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-1 text-[10px] shrink-0">
                 <span class="font-bold text-slate-700 uppercase tracking-wide whitespace-nowrap">Kedatangan<span class="hidden min-[1680px]:inline font-medium normal-case tracking-normal text-slate-500"> ← Balohan</span></span>
                 <span id="jadwalInfoTiba" class="font-medium text-slate-500 tabular-nums whitespace-nowrap"></span>
               </div>
@@ -237,6 +240,14 @@
                 <!-- Populated dynamically via JS -->
               </tbody>
             </table>
+          </div>
+          <div id="vehSummaryBar" class="bg-slate-50 border-t border-slate-200 px-2.5 py-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] tabular-nums">
+            <span class="font-bold text-slate-600 uppercase tracking-wide">Kendaraan</span>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span class="text-slate-700">Brkt: <strong class="text-sky-700">0 R2</strong> <span class="text-slate-400">•</span> <strong class="text-sky-700">0 R4+</strong></span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-700">Tiba: <strong class="text-indigo-700">0 R2</strong> <span class="text-slate-400">•</span> <strong class="text-indigo-700">0 R4+</strong></span>
+            </div>
           </div>
         </div>
 
@@ -398,14 +409,22 @@
 
         <!-- Top: Monitoring Keluhan Masyarakat -->
         <div class="glass-card rounded-lg overflow-hidden flex flex-col">
-          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between shrink-0">
-            <h2 class="font-display text-xs font-bold uppercase tracking-wide">
+          <div class="bg-[#0F294A] text-white px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wide truncate min-w-0">
               Monitoring Keluhan Masyarakat
             </h2>
-            <span class="text-[10px] text-sky-200">Posko Manual</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="aduanSourceBadge" class="text-[10px] text-sky-200">Posko Manual</span>
+              <button type="button" id="btnOpenAduan" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer whitespace-nowrap" title="Tampilkan daftar aduan masyarakat" aria-haspopup="dialog" aria-controls="aduanModal">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+                </svg>
+                <span><span class="hidden 2xl:inline">Lihat </span>Semua</span>
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-[11px] border-collapse">
+            <table class="w-full table-fixed text-[11px] border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                   <th class="text-left py-1.5 px-2.5 font-bold w-[34%]">Kategori</th>
@@ -632,6 +651,43 @@
   </div>
 
   <!-- =======================================================================
+       MODAL 3: DAFTAR ADUAN MASYARAKAT (dari GForm, via Apps Script master)
+       ======================================================================= -->
+  <div id="aduanModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="aduanModalTitle">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-[#0F294A] text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-4 border-b-4 border-amber-400 shrink-0">
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold tracking-[0.18em] text-sky-200 uppercase">Posko LITARU • Pelabuhan Ulee Lheue</p>
+          <h3 id="aduanModalTitle" class="font-display text-base sm:text-xl font-extrabold uppercase tracking-tight leading-tight">Aduan Masyarakat</h3>
+          <p id="aduanModalSub" class="text-[11px] text-sky-200/90 font-medium"></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="aduanModalStats" class="text-right tabular-nums"></div>
+          <button type="button" id="btnCloseAduan" class="text-sky-200 hover:text-white hover:bg-white/10 p-1.5 rounded-lg cursor-pointer" aria-label="Tutup daftar aduan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div id="aduanScopeBtns" class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-[11px]"></div>
+        <div id="aduanCatBtns" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+      </div>
+
+      <div class="min-h-0 overflow-y-auto overscroll-contain">
+        <ul id="aduanList" class="divide-y divide-slate-100"></ul>
+      </div>
+
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] text-slate-500 shrink-0">
+        <span>Nama pelapor tidak ditampilkan • Teks dirapikan otomatis (huruf kapital, data pribadi &amp; kata kasar disamarkan) • Foto &amp; data lengkap ada di GSheet aduan</span>
+        <span>Esc / klik di luar untuk menutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        APPLICATION LOGIC & PRE-POPULATED LITARU 2026/2027 DATASET
        ======================================================================= -->
   <script>
@@ -656,6 +712,11 @@
       const JADWAL_REFRESH_MS = 60 * 1000;          // tarik ulang data API tiap 1 menit
       const JADWAL_STALE_MENIT = 30;                // badge kuning bila data API tidak berubah > 30 menit
       const JADWAL_MODAL_AUTOCLOSE_MS = 3 * 60 * 1000; // modal tertutup sendiri bila didiamkan 3 menit (layar posko kembali ke dashboard)
+
+      // ---- Aduan Masyarakat (GForm → GSheet aduan → Apps Script master → payload.aduan) ----
+      const KATEGORI_ADUAN = ['Fasilitas Pelabuhan', 'Petugas', 'Operator'];
+      const ADUAN_PERIODE_MULAI = new Date(2026, 11, 18); // H-7 = 18 Des 2026, samakan dengan ADUAN_CONFIG di Apps Script
+      const ADUAN_STALE_MENIT = 10;                       // badge kuning bila data aduan tidak ter-update > 10 menit
 
       // Helper: Auto-select today's date inside 18 Des 2026 - 6 Jan 2027, fallback to 18 Des (H-7)
       function getDefaultActiveDayByToday() {
@@ -705,6 +766,10 @@
             asdpPnp: 148
           }
         ],
+        vehSummary: {
+          berangkat: { r2: 0, r4: 0 },
+          tiba: { r2: 0, r4: 0 }
+        },
         yoy: [
           { year: '2024', pnpDaily: 3180, pnpPeriod: 16420, r2Daily: 412, r2Period: 2150, r4Daily: 168, r4Period: 890 },
           { year: '2025', pnpDaily: 3490, pnpPeriod: 18110, r2Daily: 455, r2Period: 2380, r4Daily: 184, r4Period: 965 },
@@ -753,6 +818,9 @@
           { area: 'Dalam Kapal', kejadian: 'Nihil', keterangan: '-' },
           { area: 'Dalam Pelayaran', kejadian: 'Nihil', keterangan: '-' }
         ],
+        // Diisi otomatis dari payload.aduan (Apps Script master membaca GSheet GForm aduan).
+        // Selama null, tabel keluhan memakai input manual di atas.
+        aduan: null,
         cuaca: [
           { waktu: 'Hari Ini', kondisi: 'Cerah Berawan', detail: 'Gel. 0.5–1.25 m • Angin Timur 10–15 kt' },
           { waktu: 'Besok', kondisi: 'Berawan', detail: 'Gel. 0.75–1.5 m • Angin Timur 12–18 kt' },
@@ -890,12 +958,19 @@
 
           if (payload && payload.ok) {
             if (Array.isArray(payload.trips) && payload.trips.length) state.trips = payload.trips;
+            if (payload.vehSummary && typeof payload.vehSummary === 'object') state.vehSummary = payload.vehSummary;
             if (Array.isArray(payload.yoy) && payload.yoy.length) state.yoy = payload.yoy;
             if (payload.trend && payload.trend.pnp) state.trend = payload.trend;
             if (Array.isArray(payload.parkirInap) && payload.parkirInap.length) state.parkirInap = payload.parkirInap;
             if (Array.isArray(payload.bufferZone) && payload.bufferZone.length) state.bufferZone = payload.bufferZone;
             if (Array.isArray(payload.keluhan) && payload.keluhan.length) state.keluhan = payload.keluhan;
             if (Array.isArray(payload.kecelakaan) && payload.kecelakaan.length) state.kecelakaan = payload.kecelakaan;
+            if (payload.aduan && payload.aduan.ok !== false && payload.aduan.counts) {
+              cekAduanBaru(payload.aduan);
+              state.aduan = payload.aduan;
+            } else if (payload.aduan && payload.aduan.ok === false) {
+              console.warn('Aduan GForm error:', payload.aduan.error);
+            }
 
             saveState();
             renderAll();
@@ -997,6 +1072,23 @@
             </tr>
           `;
         }).join('');
+
+        const vehBar = document.getElementById('vehSummaryBar');
+        if (vehBar) {
+          const vs = state.vehSummary || {};
+          const brktR2 = (vs.berangkat && vs.berangkat.r2) || 0;
+          const brktR4 = (vs.berangkat && vs.berangkat.r4) || 0;
+          const tibaR2 = (vs.tiba && vs.tiba.r2) || 0;
+          const tibaR4 = (vs.tiba && vs.tiba.r4) || 0;
+          vehBar.innerHTML = `
+            <span class="font-bold text-slate-600 uppercase tracking-wide">Kendaraan</span>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span class="text-slate-700">Brkt: <strong class="text-sky-700">${formatNumber(brktR2)} R2</strong> <span class="text-slate-400">•</span> <strong class="text-sky-700">${formatNumber(brktR4)} R4+</strong></span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-700">Tiba: <strong class="text-indigo-700">${formatNumber(tibaR2)} R2</strong> <span class="text-slate-400">•</span> <strong class="text-indigo-700">${formatNumber(tibaR4)} R4+</strong></span>
+            </div>
+          `;
+        }
       }
 
       // 2. Recalculate YoY from 20-day trend arrays based on selected activeDay
@@ -1206,7 +1298,36 @@
           return { text: s, isNihil: false };
         };
 
-        document.getElementById('keluhanTableBody').innerHTML = state.keluhan.map((item) => {
+        renderAduanHeader();
+        const aduanView = getAduanView();
+        if (aduanView) {
+          // Mode GForm: jumlah per tanggal acuan + total periode, uraian = aduan terbaru (maks 2 baris)
+          document.getElementById('keluhanTableBody').innerHTML = aduanView.rows.map((r) => {
+            const pill = r.daily > 0
+              ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border bg-rose-50 text-rose-700 border-rose-200 whitespace-nowrap">${formatNumber(r.daily)} Aduan</span>`
+              : '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200">Nihil</span>';
+            let uraian = '<span class="text-slate-400">-</span>';
+            if (r.latest) {
+              uraian = `
+                <div class="line-clamp-2 leading-snug" title="${escapeHtml(r.latest.jam + ' · ' + r.latest.teks)}">
+                  <span class="font-bold text-slate-800 tabular-nums">${escapeHtml(r.latest.jam)}</span>
+                  <span class="text-slate-400">·</span> ${escapeHtml(r.latest.teks)}
+                </div>`;
+            } else if (r.daily > 0) {
+              uraian = '<span class="text-slate-400 italic">Detail di GSheet aduan</span>';
+            }
+            return `
+              <tr class="bg-white hover:bg-slate-50">
+                <td class="py-1.5 px-2.5 font-semibold text-slate-800">${escapeHtml(r.cat)}</td>
+                <td class="py-1.5 px-2 text-center border-l border-slate-200">
+                  ${pill}
+                  <div class="text-[9px] text-slate-400 font-medium mt-0.5 tabular-nums whitespace-nowrap">Periode: ${formatNumber(r.period)}</div>
+                </td>
+                <td class="py-1.5 px-2.5 text-slate-600 border-l border-slate-200">${uraian}</td>
+              </tr>
+            `;
+          }).join('');
+        } else document.getElementById('keluhanTableBody').innerHTML = state.keluhan.map((item) => {
           const badge = formatCounterBadge(item.status, 'Aduan');
           const pillCls = badge.isNihil
             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -1779,6 +1900,202 @@
         }
       }
 
+      // 6c. ADUAN MASYARAKAT — tabel keluhan mengikuti tanggal acuan + modal daftar aduan
+      let aduanLastSeenId = null;
+      let aduanPulseTimer = null;
+      let aduanIdleTimer = null;
+      let aduanFilter = { scope: 'day', kategori: 'all' };
+
+      function aduanDateKey(idx) {
+        const d = new Date(ADUAN_PERIODE_MULAI.getFullYear(), ADUAN_PERIODE_MULAI.getMonth(), ADUAN_PERIODE_MULAI.getDate() + idx);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function aduanDateLabel(key) {
+        const p = String(key || '').split('-').map(Number);
+        if (p.length !== 3) return key || '';
+        return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+      }
+
+      // Hitungan per kategori untuk tanggal acuan & periode 18 Des s/d tanggal acuan
+      function getAduanView() {
+        const ad = state.aduan;
+        if (!ad || !ad.counts) return null;
+        const codes = (state.trend && state.trend.codes) || [];
+        let idx = codes.indexOf(state.activeDay);
+        if (idx < 0) idx = 0;
+        const dayKey = aduanDateKey(idx);
+        const periodKeys = [];
+        for (let i = 0; i <= idx; i++) periodKeys.push(aduanDateKey(i));
+        const items = (Array.isArray(ad.items) ? ad.items.slice() : []).sort((a, b) => (b.id || 0) - (a.id || 0));
+        const countOf = (key, cat) => Number((ad.counts[key] || {})[cat]) || 0;
+
+        const rows = KATEGORI_ADUAN.map((cat) => ({
+          cat,
+          daily: countOf(dayKey, cat),
+          period: periodKeys.reduce((sum, k) => sum + countOf(k, cat), 0),
+          latest: items.find((it) => it.tgl === dayKey && it.kategori === cat) || null
+        }));
+        return {
+          idx,
+          dayKey,
+          periodKeys,
+          items,
+          rows,
+          dailyTotal: rows.reduce((s, r) => s + r.daily, 0),
+          periodTotal: rows.reduce((s, r) => s + r.period, 0)
+        };
+      }
+
+      function aduanUpdatedInfo() {
+        const ad = state.aduan;
+        const d = ad && ad.updatedAt ? new Date(ad.updatedAt) : null;
+        if (!d || isNaN(d.getTime())) return { jam: '', stale: false };
+        return {
+          jam: d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+          stale: (Date.now() - d.getTime()) / 60000 > ADUAN_STALE_MENIT
+        };
+      }
+
+      function renderAduanHeader() {
+        const badge = document.getElementById('aduanSourceBadge');
+        const btn = document.getElementById('btnOpenAduan');
+        if (!badge) return;
+        const connected = !!(state.aduan && state.aduan.counts);
+        if (btn) btn.classList.toggle('hidden', !connected);
+        const pulse = aduanPulseTimer ? ' animate-pulse' : '';
+        if (!connected) {
+          badge.className = 'text-[10px] text-sky-200';
+          badge.textContent = 'Posko Manual';
+          badge.title = '';
+          return;
+        }
+        const info = aduanUpdatedInfo();
+        badge.textContent = `GForm${info.jam ? ' • ' + info.jam : ''}`;
+        badge.title = info.stale
+          ? 'Data aduan tidak ter-update lebih dari 10 menit. Cek tombol Sync GSheet / koneksi.'
+          : 'Jumlah aduan tersinkron dari Google Form aduan masyarakat.';
+        badge.className = `text-[10px] font-semibold px-1.5 py-0.5 rounded border tabular-nums whitespace-nowrap ${info.stale
+          ? 'bg-amber-400/25 text-amber-100 border-amber-300/40'
+          : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/30'}${pulse}`;
+      }
+
+      // Notifikasi singkat bila ada aduan baru sejak tarikan data sebelumnya (tidak muncul saat halaman baru dibuka)
+      function cekAduanBaru(ad) {
+        const items = Array.isArray(ad.items) ? ad.items : [];
+        const newest = items.reduce((m, it) => Math.max(m, Number(it.id) || 0), 0);
+        if (aduanLastSeenId !== null && newest > aduanLastSeenId) {
+          const baru = items.filter((it) => (Number(it.id) || 0) > aduanLastSeenId);
+          const top = baru.sort((a, b) => b.id - a.id)[0];
+          setTimeout(() => showToast(`Aduan baru masuk${baru.length > 1 ? ` (${baru.length})` : ''}: ${top.kategori}, ${top.jam} WIB`), 300);
+          clearTimeout(aduanPulseTimer);
+          aduanPulseTimer = setTimeout(() => { aduanPulseTimer = null; renderAduanHeader(); }, 2 * 60 * 1000);
+        }
+        aduanLastSeenId = newest;
+      }
+
+      function aduanKategoriCls(cat) {
+        if (cat === 'Fasilitas Pelabuhan') return 'bg-teal-50 text-teal-700 border-teal-200';
+        if (cat === 'Petugas') return 'bg-violet-50 text-violet-700 border-violet-200';
+        if (cat === 'Operator') return 'bg-orange-50 text-orange-700 border-orange-200';
+        return 'bg-slate-50 text-slate-600 border-slate-200';
+      }
+
+      function renderAduanModal() {
+        const view = getAduanView();
+        const list = document.getElementById('aduanList');
+        if (!list) return;
+        const activeCode = state.activeDay || 'H-7';
+        const activeDate = DAY_DATE_MAP[activeCode] || '';
+        const info = aduanUpdatedInfo();
+
+        document.getElementById('aduanModalSub').textContent =
+          `Tanggal acuan: ${activeDate} (${activeCode})${info.jam ? ' • Update ' + info.jam + ' WIB' : ''}`;
+
+        if (!view) {
+          document.getElementById('aduanModalStats').innerHTML = '';
+          document.getElementById('aduanScopeBtns').innerHTML = '';
+          document.getElementById('aduanCatBtns').innerHTML = '';
+          list.innerHTML = '<li class="py-10 text-center text-slate-400 text-xs">Data aduan GForm belum terhubung.</li>';
+          return;
+        }
+
+        document.getElementById('aduanModalStats').innerHTML = `
+          <div class="font-display text-2xl font-extrabold leading-none">${formatNumber(view.dailyTotal)}</div>
+          <div class="text-[10px] text-sky-200 mt-1">aduan ${escapeHtml(activeDate)} • ${formatNumber(view.periodTotal)} periode</div>`;
+
+        const scopeItems = view.items.filter((it) => (aduanFilter.scope === 'day'
+          ? it.tgl === view.dayKey
+          : view.periodKeys.indexOf(it.tgl) >= 0));
+
+        const scopeBtn = (key, label) => {
+          const act = aduanFilter.scope === key;
+          return `<button type="button" data-aduan-scope="${key}" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer ${act ? 'bg-[#0F294A] text-white' : 'text-slate-600 hover:bg-slate-100'}">${label}</button>`;
+        };
+        document.getElementById('aduanScopeBtns').innerHTML =
+          scopeBtn('day', `Tanggal acuan (${escapeHtml(activeDate)})`) + scopeBtn('period', `Periode 18 Des s/d ${escapeHtml(activeDate)}`);
+
+        const cats = ['all'].concat(KATEGORI_ADUAN);
+        if (scopeItems.some((it) => KATEGORI_ADUAN.indexOf(it.kategori) < 0)) cats.push('Lainnya');
+        if (cats.indexOf(aduanFilter.kategori) < 0) aduanFilter.kategori = 'all';
+        document.getElementById('aduanCatBtns').innerHTML = cats.map((c) => {
+          const n = c === 'all' ? scopeItems.length : scopeItems.filter((it) => it.kategori === c).length;
+          const act = aduanFilter.kategori === c;
+          return `<button type="button" data-aduan-cat="${escapeHtml(c)}" class="px-2 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap ${act ? 'bg-amber-400 border-amber-500 text-slate-950' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'}">${c === 'all' ? 'Semua' : escapeHtml(c)} <span class="tabular-nums ${act ? '' : 'text-slate-400'}">${n}</span></button>`;
+        }).join('');
+
+        const shown = aduanFilter.kategori === 'all' ? scopeItems : scopeItems.filter((it) => it.kategori === aduanFilter.kategori);
+        if (!shown.length) {
+          list.innerHTML = '<li class="py-10 text-center text-slate-400 text-xs">Tidak ada aduan untuk pilihan ini.</li>';
+          return;
+        }
+        list.innerHTML = shown.map((it) => `
+          <li class="px-4 sm:px-6 py-2.5 flex items-start gap-3 hover:bg-slate-50">
+            <div class="w-12 shrink-0 text-right">
+              <div class="font-display text-sm font-extrabold text-[#0F294A] tabular-nums leading-tight">${escapeHtml(it.jam)}</div>
+              ${aduanFilter.scope === 'period' ? `<div class="text-[10px] text-slate-500 font-medium">${escapeHtml(aduanDateLabel(it.tgl))}</div>` : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <span class="inline-block rounded border px-1.5 py-px text-[10px] font-bold ${aduanKategoriCls(it.kategori)}">${escapeHtml(it.kategori)}</span>
+                ${Number(it.foto) > 0 ? `<span class="text-[10px] text-slate-500 font-medium">• ${Number(it.foto)} foto terlampir</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-700 leading-snug">${escapeHtml(it.teks)}</p>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      function isAduanModalOpen() {
+        const m = document.getElementById('aduanModal');
+        return !!m && !m.classList.contains('hidden');
+      }
+
+      function resetAduanIdle() {
+        clearTimeout(aduanIdleTimer);
+        aduanIdleTimer = setTimeout(closeAduanModal, JADWAL_MODAL_AUTOCLOSE_MS);
+      }
+
+      function openAduanModal() {
+        const m = document.getElementById('aduanModal');
+        if (!m) return;
+        aduanFilter = { scope: 'day', kategori: 'all' };
+        renderAduanModal();
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        resetAduanIdle();
+        const closeBtn = document.getElementById('btnCloseAduan');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeAduanModal() {
+        const m = document.getElementById('aduanModal');
+        if (!m || m.classList.contains('hidden')) return;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        clearTimeout(aduanIdleTimer);
+      }
+
       // 7. Editor Modal Builder & Saver
       function openEditorModal() {
         // Trips
@@ -1898,6 +2215,7 @@
         renderRightMonitoring();
         renderTrendChart();
         renderJadwal();
+        if (isAduanModalOpen()) renderAduanModal();
       }
 
       // Bind Global UI Controls
@@ -1908,6 +2226,8 @@
         renderYoyTables();
         renderPoskoCalendarStrip();
         renderTrendChart();
+        renderRightMonitoring(); // tabel keluhan ikut tanggal acuan
+        if (isAduanModalOpen()) renderAduanModal();
         showToast(`Periode acuan diubah ke ${state.activeDay} (${DAY_DATE_MAP[state.activeDay] || ''}).`);
       });
 
@@ -1934,7 +2254,24 @@
         jadwalModalEl.addEventListener(evt, () => { if (isJadwalModalOpen()) resetJadwalIdle(); }, { passive: true });
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && isJadwalModalOpen()) closeJadwalModal();
+        if (e.key !== 'Escape') return;
+        if (isJadwalModalOpen()) closeJadwalModal();
+        if (isAduanModalOpen()) closeAduanModal();
+      });
+
+      // Aduan masyarakat: buka/tutup modal, filter tanggal & kategori
+      document.getElementById('btnOpenAduan').addEventListener('click', openAduanModal);
+      document.getElementById('btnCloseAduan').addEventListener('click', closeAduanModal);
+      const aduanModalEl = document.getElementById('aduanModal');
+      aduanModalEl.addEventListener('click', (e) => {
+        if (e.target === aduanModalEl) { closeAduanModal(); return; }
+        const scopeBtn = e.target.closest('[data-aduan-scope]');
+        const catBtn = e.target.closest('[data-aduan-cat]');
+        if (scopeBtn) { aduanFilter.scope = scopeBtn.getAttribute('data-aduan-scope'); renderAduanModal(); }
+        if (catBtn) { aduanFilter.kategori = catBtn.getAttribute('data-aduan-cat'); renderAduanModal(); }
+      });
+      ['pointermove', 'pointerdown', 'wheel', 'keydown'].forEach((evt) => {
+        aduanModalEl.addEventListener(evt, () => { if (isAduanModalOpen()) resetAduanIdle(); }, { passive: true });
       });
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(scheduleFitJadwal);
