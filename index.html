@@ -647,10 +647,11 @@
       // Wajib mencantumkan BMKG sebagai sumber data (ketentuan penggunaan data BMKG).
       // Ambang risiko tinggi keselamatan pelayaran menurut BMKG: angin > X knot dan gelombang > Y meter.
       const AMBANG_PELAYARAN = [
-        { nama: 'Perahu nelayan', pendek: 'Perahu', angin: 15, gel: 1.25 },
-        { nama: 'Kapal tongkang', pendek: 'Tongkang', angin: 16, gel: 1.5 },
-        { nama: 'Kapal feri', pendek: 'Feri', angin: 21, gel: 2.5 },
-        { nama: 'Kapal besar', pendek: 'Kapal besar', angin: 27, gel: 4 }
+        { nama: 'Perahu nelayan', pendek: 'Perahu', angin: 15, gel: 1.25, sumber: 'BMKG' },
+        { nama: 'Kapal tongkang', pendek: 'Tongkang', angin: 16, gel: 1.5, sumber: 'BMKG' },
+        { nama: 'Kapal cepat (sesuaikan SOP)', pendek: 'K. Cepat', angin: 18, gel: 1.75, sumber: 'internal' },
+        { nama: 'Kapal feri', pendek: 'Feri', angin: 21, gel: 2.5, sumber: 'BMKG' },
+        { nama: 'Kapal besar', pendek: 'Kapal besar', angin: 27, gel: 4, sumber: 'BMKG' }
       ];
 
       // ---- Aduan Masyarakat (GForm → GSheet aduan → Apps Script master → payload.aduan) ----
@@ -1385,11 +1386,12 @@
         const risiko = nilaiRisiko(fc.slice(i0, i0 + 4));
         const risikoHtml = `
           <div>
-            <div class="cuaca-risiko-judul text-[9px] font-bold uppercase tracking-wide text-slate-500 mb-0.5" title="Ambang risiko tinggi keselamatan pelayaran dari BMKG (angin & gelombang), dihitung dari prakiraan 12 jam ke depan">Risiko pelayaran 12 jam • ambang BMKG</div>
-            <div class="grid grid-cols-4 gap-1">
+            <div class="cuaca-risiko-judul text-[9px] font-bold uppercase tracking-wide text-slate-500 mb-0.5" title="Ambang risiko tinggi keselamatan pelayaran (angin & gelombang) 12 jam ke depan">Risiko pelayaran 12 jam • ambang BMKG &amp; internal</div>
+            <div class="grid grid-cols-5 gap-1">
               ${risiko.map((r) => {
                 const gaya = r.lvl === 2 ? ['bg-rose-600 text-white border-rose-700', 'Risiko tinggi'] : (r.lvl === 1 ? ['bg-amber-100 text-amber-900 border-amber-300', 'Waspada'] : ['bg-emerald-50 text-emerald-800 border-emerald-200', 'Aman']);
-                const title = `${r.nama} — ambang BMKG: angin > ${r.angin} knot dan gelombang > ${fmtDes(r.gel, 2)} m. `
+                const labelSumber = r.sumber === 'BMKG' ? 'ambang BMKG' : 'acuan internal';
+                const title = `${r.nama} — ${labelSumber}: angin > ${r.angin} knot dan gelombang > ${fmtDes(r.gel, 2)} m. `
                   + `Maks 12 jam ke depan: angin ${fmtDes(r.maxAngin, 0)} knot, gelombang ${fmtDes(r.maxGel)} m.`;
                 return `<div class="rounded-md border px-1 py-0.5 text-center leading-tight ${gaya[0]}" title="${escapeHtml(title)}">
                   <div class="text-[9px] font-semibold opacity-90 truncate">${escapeHtml(r.pendek)}</div>
